@@ -1,0 +1,15 @@
+C:\Users\Miguel\Desktop\RTM\REPOSITORIOS\WebApiSistemas\WebApiSistema\05_SISTEMA.HelpersAPI\obj\Debug\net5.0\05_SISTEMA.HelpersAPI.csproj.AssemblyReference.cache
+C:\Users\Miguel\Desktop\RTM\REPOSITORIOS\WebApiSistemas\WebApiSistema\05_SISTEMA.HelpersAPI\obj\Debug\net5.0\05_SISTEMA.HelpersAPI.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Miguel\Desktop\RTM\REPOSITORIOS\WebApiSistemas\WebApiSistema\05_SISTEMA.HelpersAPI\obj\Debug\net5.0\05_SISTEMA.HelpersAPI.AssemblyInfoInputs.cache
+C:\Users\Miguel\Desktop\RTM\REPOSITORIOS\WebApiSistemas\WebApiSistema\05_SISTEMA.HelpersAPI\obj\Debug\net5.0\05_SISTEMA.HelpersAPI.AssemblyInfo.cs
+C:\Users\Miguel\Desktop\RTM\REPOSITORIOS\WebApiSistemas\WebApiSistema\05_SISTEMA.HelpersAPI\obj\Debug\net5.0\05_SISTEMA.HelpersAPI.csproj.CoreCompileInputs.cache
+C:\Users\Miguel\Desktop\RTM\REPOSITORIOS\WebApiSistemas\WebApiSistema\05_SISTEMA.HelpersAPI\bin\Debug\net5.0\05_SISTEMA.HelpersAPI.deps.json
+C:\Users\Miguel\Desktop\RTM\REPOSITORIOS\WebApiSistemas\WebApiSistema\05_SISTEMA.HelpersAPI\bin\Debug\net5.0\05_SISTEMA.HelpersAPI.dll
+C:\Users\Miguel\Desktop\RTM\REPOSITORIOS\WebApiSistemas\WebApiSistema\05_SISTEMA.HelpersAPI\bin\Debug\net5.0\ref\05_SISTEMA.HelpersAPI.dll
+C:\Users\Miguel\Desktop\RTM\REPOSITORIOS\WebApiSistemas\WebApiSistema\05_SISTEMA.HelpersAPI\bin\Debug\net5.0\05_SISTEMA.HelpersAPI.pdb
+C:\Users\Miguel\Desktop\RTM\REPOSITORIOS\WebApiSistemas\WebApiSistema\05_SISTEMA.HelpersAPI\bin\Debug\net5.0\02_SISTEMA.EntidadesNegocios.dll
+C:\Users\Miguel\Desktop\RTM\REPOSITORIOS\WebApiSistemas\WebApiSistema\05_SISTEMA.HelpersAPI\bin\Debug\net5.0\02_SISTEMA.EntidadesNegocios.pdb
+C:\Users\Miguel\Desktop\RTM\REPOSITORIOS\WebApiSistemas\WebApiSistema\05_SISTEMA.HelpersAPI\obj\Debug\net5.0\05_SISTEMA.HelpersAPI.csproj.CopyComplete
+C:\Users\Miguel\Desktop\RTM\REPOSITORIOS\WebApiSistemas\WebApiSistema\05_SISTEMA.HelpersAPI\obj\Debug\net5.0\05_SISTEMA.HelpersAPI.dll
+C:\Users\Miguel\Desktop\RTM\REPOSITORIOS\WebApiSistemas\WebApiSistema\05_SISTEMA.HelpersAPI\obj\Debug\net5.0\ref\05_SISTEMA.HelpersAPI.dll
+C:\Users\Miguel\Desktop\RTM\REPOSITORIOS\WebApiSistemas\WebApiSistema\05_SISTEMA.HelpersAPI\obj\Debug\net5.0\05_SISTEMA.HelpersAPI.pdb

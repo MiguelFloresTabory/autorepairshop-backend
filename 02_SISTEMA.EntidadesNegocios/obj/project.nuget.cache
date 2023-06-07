@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "M+9KelD3XMVV7b+uzpb7dIjtdD9sNNU2466ssufx0mcxGdVRNHQXYJznb4waHWnOEHYj2lnnyPG5FnrGzFQd3Q==",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Miguel\\Desktop\\RTM\\REPOSITORIOS\\WebApiSistemas\\WebApiSistema\\02_SISTEMA.EntidadesNegocios\\02_SISTEMA.EntidadesNegocios.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Miguel\\.nuget\\packages\\microsoft.aspnetcore.http.features\\5.0.17\\microsoft.aspnetcore.http.features.5.0.17.nupkg.sha512",
+    "C:\\Users\\Miguel\\.nuget\\packages\\microsoft.extensions.primitives\\5.0.1\\microsoft.extensions.primitives.5.0.1.nupkg.sha512",
+    "C:\\Users\\Miguel\\.nuget\\packages\\system.io.pipelines\\5.0.2\\system.io.pipelines.5.0.2.nupkg.sha512"
+  ],
+  "logs": []
+}

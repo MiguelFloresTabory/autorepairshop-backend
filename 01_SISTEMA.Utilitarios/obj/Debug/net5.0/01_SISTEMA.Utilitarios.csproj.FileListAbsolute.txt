@@ -1,0 +1,12 @@
+C:\Users\Miguel\Desktop\RTM\REPOSITORIOS\WebApiSistemas\WebApiSistema\01_SISTEMA.Utilitarios\obj\Debug\net5.0\01_SISTEMA.Utilitarios.csproj.AssemblyReference.cache
+C:\Users\Miguel\Desktop\RTM\REPOSITORIOS\WebApiSistemas\WebApiSistema\01_SISTEMA.Utilitarios\obj\Debug\net5.0\01_SISTEMA.Utilitarios.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Miguel\Desktop\RTM\REPOSITORIOS\WebApiSistemas\WebApiSistema\01_SISTEMA.Utilitarios\obj\Debug\net5.0\01_SISTEMA.Utilitarios.AssemblyInfoInputs.cache
+C:\Users\Miguel\Desktop\RTM\REPOSITORIOS\WebApiSistemas\WebApiSistema\01_SISTEMA.Utilitarios\obj\Debug\net5.0\01_SISTEMA.Utilitarios.AssemblyInfo.cs
+C:\Users\Miguel\Desktop\RTM\REPOSITORIOS\WebApiSistemas\WebApiSistema\01_SISTEMA.Utilitarios\obj\Debug\net5.0\01_SISTEMA.Utilitarios.csproj.CoreCompileInputs.cache
+C:\Users\Miguel\Desktop\RTM\REPOSITORIOS\WebApiSistemas\WebApiSistema\01_SISTEMA.Utilitarios\bin\Debug\net5.0\01_SISTEMA.Utilitarios.deps.json
+C:\Users\Miguel\Desktop\RTM\REPOSITORIOS\WebApiSistemas\WebApiSistema\01_SISTEMA.Utilitarios\bin\Debug\net5.0\01_SISTEMA.Utilitarios.dll
+C:\Users\Miguel\Desktop\RTM\REPOSITORIOS\WebApiSistemas\WebApiSistema\01_SISTEMA.Utilitarios\bin\Debug\net5.0\ref\01_SISTEMA.Utilitarios.dll
+C:\Users\Miguel\Desktop\RTM\REPOSITORIOS\WebApiSistemas\WebApiSistema\01_SISTEMA.Utilitarios\bin\Debug\net5.0\01_SISTEMA.Utilitarios.pdb
+C:\Users\Miguel\Desktop\RTM\REPOSITORIOS\WebApiSistemas\WebApiSistema\01_SISTEMA.Utilitarios\obj\Debug\net5.0\01_SISTEMA.Utilitarios.dll
+C:\Users\Miguel\Desktop\RTM\REPOSITORIOS\WebApiSistemas\WebApiSistema\01_SISTEMA.Utilitarios\obj\Debug\net5.0\ref\01_SISTEMA.Utilitarios.dll
+C:\Users\Miguel\Desktop\RTM\REPOSITORIOS\WebApiSistemas\WebApiSistema\01_SISTEMA.Utilitarios\obj\Debug\net5.0\01_SISTEMA.Utilitarios.pdb
