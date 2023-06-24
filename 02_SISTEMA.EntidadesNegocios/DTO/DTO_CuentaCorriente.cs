@@ -26,5 +26,9 @@ namespace _02_SISTEMA.EntidadesNegocios.DTO
         public int Estado { get; set; }
     }
 
-
+    public class DTO_CuentaCorrienteId
+    {
+        public int CodCuentaCorriente { get; set; }
+        public string Mensaje { get; set; }
+    }
 }

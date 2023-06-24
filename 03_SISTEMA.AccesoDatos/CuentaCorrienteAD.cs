@@ -62,7 +62,33 @@ namespace _03_SISTEMA.AccesoDatos
 
 
 
+        public async Task<DTO_Respuesta> Fun_Eliminar_CuentaCorriente(DTO_CuentaCorrienteId Obsj)
+        {
+            SGBD objSGBD = null;
+            Dictionary<string, object> objDiccionarioParametroSP;
 
+            objSGBD = new SGBD(objConfiguracion);
+
+            objDiccionarioParametroSP = new Dictionary<string, object>();
+            objDiccionarioParametroSP.Add("CodCuentaCorriente", Obsj.CodCuentaCorriente);
+            return await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Fila<DTO_Respuesta>("pa_EliminarCuentaCorriente", objDiccionarioParametroSP);
+        }
+
+        public async Task<EN_CuentaCorriente> Fun_Traer_CuentaCorriente(DTO_CuentaCorrienteId objDTO)
+        {
+            SGBD objSGBD = null;
+            Dictionary<string, object> objDiccionarioParametroSP;
+            EN_CuentaCorriente objListaEntidad = new EN_CuentaCorriente();
+            objSGBD = new SGBD(objConfiguracion);
+
+            objDiccionarioParametroSP = new Dictionary<string, object>();
+            objDiccionarioParametroSP.Add("CodCuentaCorriente", objDTO.CodCuentaCorriente);
+            objDiccionarioParametroSP.Add("Mensaje", objDTO.Mensaje);
+            objListaEntidad = await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Fila<EN_CuentaCorriente>("pa_Traer_CuentaCorriente", objDiccionarioParametroSP);
+
+            return objListaEntidad;
+
+        }
 
 
     }

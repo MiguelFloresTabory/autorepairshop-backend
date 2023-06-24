@@ -33,7 +33,19 @@ namespace _04_SISTEMA.LogicaNegocios
             return objListaDistrito;
         }
 
+        public async Task<DTO_Respuesta> Fun_Eliminar_CuentaCorriente(DTO_CuentaCorrienteId objParametroDTO)
+        {
+            var objCargoAD = new CuentaCorrienteAD(objConfiguracion);
+            return await objCargoAD.Fun_Eliminar_CuentaCorriente(objParametroDTO);
+        }
 
+        public async Task<EN_CuentaCorriente> Fun_Traer_CuentaCorriente(DTO_CuentaCorrienteId objParametroDTO)
+        {
+            //traemos del acceso a datos
+            var objDistritoAD = new CuentaCorrienteAD(objConfiguracion);
+            var objListaDistrito = await objDistritoAD.Fun_Traer_CuentaCorriente(objParametroDTO);
+            return objListaDistrito;
+        }
 
 
 

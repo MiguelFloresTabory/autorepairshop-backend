@@ -45,7 +45,26 @@ namespace WebApiSistema.Controllers
             return objListaEntidadEN;
         }
 
+        [HttpDelete]
+        public async Task<ActionResult<DTO_Respuesta>> Fun_Eliminar_CuentaCorriente([FromBody] DTO_CuentaCorrienteId CuentaCorriente)
+        {
+            var objOperacionLN = new LN_CuentaCorriente(objConfiguration);
+            return await objOperacionLN.Fun_Eliminar_CuentaCorriente(CuentaCorriente);
+        }
 
+        [HttpGet("/traerCuenta")]
+        public async Task<ActionResult<EN_CuentaCorriente>> Fun_Traer_CuentaCorriente([FromQuery] DTO_CuentaCorrienteId objParametroDTO)
+        {
+
+            var objOperacionLN = new LN_CuentaCorriente(objConfiguration);
+            var objListaEntidadEN = await objOperacionLN.Fun_Traer_CuentaCorriente(objParametroDTO);
+            if (objListaEntidadEN == null)
+            {
+                return NotFound();
+            }
+
+            return objListaEntidadEN;
+        }
 
     }
 
