@@ -11,8 +11,8 @@ namespace _02_SISTEMA.EntidadesNegocios.DTO
         public int Codigo_Respuesta_Operacion_Aplicacion { get; set; }
         public string Status_Operacion_Aplicacion { get; set; }
         public string Mensaje_Operacion_Aplicacion { get; set; }
-        public Int64 Identificador_Operacion_Aplicacion { get; set; }
-        public string ErroValidacion { get; set; }
+        public int Identificador_Operacion_Aplicacion { get; set; }
+        public string Mensaje { get; set; }
 
 
     }

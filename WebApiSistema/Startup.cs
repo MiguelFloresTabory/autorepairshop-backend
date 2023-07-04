@@ -13,6 +13,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using _05_SISTEMA.HelpersAPI;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 
 namespace WebApiSistema
 {
@@ -20,10 +23,10 @@ namespace WebApiSistema
     {
         public Startup(IConfiguration configuration)
         {
-            Configuration = configuration;
+            _Configuration = configuration;
         }
 
-        public IConfiguration Configuration { get; }
+        public IConfiguration _Configuration { get; }
 
         // This method gets called by the runtime. Use this method to add services to the container.
         public void ConfigureServices(IServiceCollection services)
@@ -44,6 +47,28 @@ namespace WebApiSistema
             services.AddSingleton(objMapper);
             //finconfiguracion
 
+            //seguridad
+            services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options => {
+                options.TokenValidationParameters = new Microsoft.IdentityModel.Tokens.TokenValidationParameters
+                {
+                    ValidateIssuer = true,
+                    ValidateAudience = true,
+                    ValidateLifetime = true,
+                    ValidateIssuerSigningKey = true,
+                    ValidIssuer = _Configuration.GetValue<string>("Jwt:Issuer"),
+                    ValidAudience = _Configuration.GetValue<string>("Jwt:Audience"),
+                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_Configuration.GetValue<string>("Jwt:Key")))
+
+            };
+            });
+
+            var elemento = _Configuration.GetValue<string>("Jwt:Issuer");
+            elemento = _Configuration.GetValue<string>("Jwt:Audience");
+            var elemento2 = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_Configuration.GetValue<string>("Jwt:Key")));
+
+            // Habilitar la autorización
+            // services.AddAuthorization();
+
 
             services.AddControllers();
             services.AddSwaggerGen(c =>
@@ -54,7 +79,7 @@ namespace WebApiSistema
             //configuramos los cors, que permiten agregar el front
             services.AddCors(options =>
             {
-                var frontendURL = Configuration.GetValue<string>("frontend_url");
+                var frontendURL = _Configuration.GetValue<string>("frontend_url");
                 options.AddDefaultPolicy(builder =>
                 {
                     builder.WithOrigins(frontendURL).AllowAnyMethod().AllowAnyHeader();
@@ -62,6 +87,9 @@ namespace WebApiSistema
                 );
 
             });
+
+         
+
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.

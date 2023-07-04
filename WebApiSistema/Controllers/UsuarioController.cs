@@ -1,11 +1,16 @@
-﻿using _02_SISTEMA.EntidadesNegocios.Entidades;
+﻿using _02_SISTEMA.EntidadesNegocios.DTO;
+using _02_SISTEMA.EntidadesNegocios.Entidades;
 using _04_SISTEMA.LogicaNegocios;
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
+using Microsoft.IdentityModel.Tokens;
 using System;
 using System.Collections.Generic;
+using System.IdentityModel.Tokens.Jwt;
 using System.Linq;
+using System.Security.Claims;
+using System.Text;
 using System.Threading.Tasks;
 
 namespace WebApiSistema.Controllers
@@ -24,23 +29,59 @@ namespace WebApiSistema.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<DTO_UsuarioRespuesta>> Fun_ValidarUsuario([FromBody] DTO_UsuarioParametros objParametros)
+        public async Task<ActionResult<DTO_LoginRespuesta>> Fun_ValidarUsuario([FromBody] DTO_UsuarioParametros objParametros)
         {
 
             var objOperacionLN = new LN_Usuario(objConfiguration);
             var objEntidadEN = await objOperacionLN.Fun_ValidarUsuarioLogin(objParametros);
-            if (objEntidadEN == null)
+
+            if (objEntidadEN == null || objEntidadEN.CodUsuario == 0 || objEntidadEN.CodSucursal == 0 || objEntidadEN.CodEmpresa == 0)
             {
-                return NotFound();
+                return new DTO_LoginRespuesta()
+                {
+
+                    Succses = false,
+                    CodUsuario = 0,
+                    CodEmpresa = 0,
+                    CodSucursal = 0,
+                    Message = "Logeado correctamente",
+                    Token = ""
+
+                };
             }
             var objListaEntidadDTO = objMapper.Map<DTO_UsuarioRespuesta>(objEntidadEN);
 
-            return objListaEntidadDTO;
-        }
+            var jwt = objConfiguration.GetSection("Jwt").Get<Jwt>();
+            var claims = new[]
+            {
+                new Claim(JwtRegisteredClaimNames.Sub, jwt.Subject),
+                new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
+                new Claim(JwtRegisteredClaimNames.Iat, DateTime.Now.ToString()),
+                new Claim("CodEmpresa", objListaEntidadDTO.CodEmpresa.ToString()),
+                new Claim("CodSucursal", objListaEntidadDTO.CodSucursal.ToString()),
+                new Claim("CodUsuario", objListaEntidadDTO.CodUsuario.ToString()),
+            };
+            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwt.Key));
+            var singIn = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+            var token = new JwtSecurityToken(
+                    jwt.Issuer,
+                    jwt.Audience,
+                    claims,
+                    expires: DateTime.Now.AddMinutes(1500),
+                    signingCredentials: singIn
+            );
 
+            return new DTO_LoginRespuesta()
+            {
+                Succses = true,
+                CodUsuario = objListaEntidadDTO.CodUsuario,
+                CodEmpresa = objListaEntidadDTO.CodEmpresa,
+                CodSucursal = objListaEntidadDTO.CodSucursal,
+                Message = "Logeado correctamente",
+                Token = new JwtSecurityTokenHandler().WriteToken(token)
+            };
 
-
-
+    }
 
     }
 }

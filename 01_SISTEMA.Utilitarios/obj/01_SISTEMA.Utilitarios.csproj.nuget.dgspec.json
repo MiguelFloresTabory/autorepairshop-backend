@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Miguel\\Desktop\\RTM\\REPOSITORIOS\\WebApiSistemas\\WebApiSistema\\01_SISTEMA.Utilitarios\\01_SISTEMA.Utilitarios.csproj": {}
+    "C:\\Users\\Miguel\\Desktop\\RTM\\REPOSITORIO\\20230623\\WebApiSistema\\01_SISTEMA.Utilitarios\\01_SISTEMA.Utilitarios.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Miguel\\Desktop\\RTM\\REPOSITORIOS\\WebApiSistemas\\WebApiSistema\\01_SISTEMA.Utilitarios\\01_SISTEMA.Utilitarios.csproj": {
+    "C:\\Users\\Miguel\\Desktop\\RTM\\REPOSITORIO\\20230623\\WebApiSistema\\01_SISTEMA.Utilitarios\\01_SISTEMA.Utilitarios.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Miguel\\Desktop\\RTM\\REPOSITORIOS\\WebApiSistemas\\WebApiSistema\\01_SISTEMA.Utilitarios\\01_SISTEMA.Utilitarios.csproj",
+        "projectUniqueName": "C:\\Users\\Miguel\\Desktop\\RTM\\REPOSITORIO\\20230623\\WebApiSistema\\01_SISTEMA.Utilitarios\\01_SISTEMA.Utilitarios.csproj",
         "projectName": "01_SISTEMA.Utilitarios",
-        "projectPath": "C:\\Users\\Miguel\\Desktop\\RTM\\REPOSITORIOS\\WebApiSistemas\\WebApiSistema\\01_SISTEMA.Utilitarios\\01_SISTEMA.Utilitarios.csproj",
+        "projectPath": "C:\\Users\\Miguel\\Desktop\\RTM\\REPOSITORIO\\20230623\\WebApiSistema\\01_SISTEMA.Utilitarios\\01_SISTEMA.Utilitarios.csproj",
         "packagesPath": "C:\\Users\\Miguel\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Miguel\\Desktop\\RTM\\REPOSITORIOS\\WebApiSistemas\\WebApiSistema\\01_SISTEMA.Utilitarios\\obj\\",
+        "outputPath": "C:\\Users\\Miguel\\Desktop\\RTM\\REPOSITORIO\\20230623\\WebApiSistema\\01_SISTEMA.Utilitarios\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -44,13 +44,39 @@
         "net5.0": {
           "targetAlias": "net5.0",
           "dependencies": {
+            "Microsoft.AspNetCore.Authentication.JwtBearer": {
+              "target": "Package",
+              "version": "[5.0.17, )"
+            },
             "Microsoft.AspNetCore.Http.Features": {
+              "target": "Package",
+              "version": "[5.0.17, )"
+            },
+            "Microsoft.EntityFrameworkCore.Tools": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
               "target": "Package",
               "version": "[5.0.17, )"
             },
             "Microsoft.Extensions.Configuration": {
               "target": "Package",
               "version": "[7.0.0, )"
+            },
+            "Newtonsoft.Json": {
+              "target": "Package",
+              "version": "[5.0.8, )"
+            },
+            "Swashbuckle.AspNetCore": {
+              "target": "Package",
+              "version": "[6.5.0, )"
+            },
+            "Swashbuckle.AspNetCore.Annotations": {
+              "target": "Package",
+              "version": "[5.6.3, )"
+            },
+            "Swashbuckle.AspNetCore.Swagger": {
+              "target": "Package",
+              "version": "[6.5.0, )"
             },
             "System.Data.SqlClient": {
               "target": "Package",

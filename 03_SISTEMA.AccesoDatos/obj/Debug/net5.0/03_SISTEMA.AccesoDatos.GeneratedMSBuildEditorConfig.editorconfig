@@ -7,4 +7,4 @@ build_property.PublishSingleFile =
 build_property.IncludeAllContentForSelfExtract = 
 build_property._SupportedPlatformList = Android,iOS,Linux,macOS,Windows
 build_property.RootNamespace = _03_SISTEMA.AccesoDatos
-build_property.ProjectDir = C:\Users\Miguel\Desktop\RTM\REPOSITORIOS\WebApiSistemas\WebApiSistema\03_SISTEMA.AccesoDatos\
+build_property.ProjectDir = C:\Users\Miguel\Desktop\RTM\REPOSITORIO\20230623\WebApiSistema\03_SISTEMA.AccesoDatos\

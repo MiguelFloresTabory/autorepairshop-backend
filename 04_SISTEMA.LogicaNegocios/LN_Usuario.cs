@@ -1,4 +1,5 @@
-﻿using _02_SISTEMA.EntidadesNegocios.Entidades;
+﻿using _02_SISTEMA.EntidadesNegocios.DTO;
+using _02_SISTEMA.EntidadesNegocios.Entidades;
 using _03_SISTEMA.AccesoDatos;
 using Microsoft.Extensions.Configuration;
 using System;

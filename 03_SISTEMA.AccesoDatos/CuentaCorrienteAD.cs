@@ -21,7 +21,7 @@ namespace _03_SISTEMA.AccesoDatos
         }
 
 
-        public async Task<DTO_Respuesta> Fun_Agregar_CuentaCorriente(DTO_CuentaCorriente objDTO)
+        public async Task<DTO_Respuesta> Fun_Agregar_CuentaCorriente(EN_CuentaCorriente objDTO)
         {
             SGBD objSGBD = null;
             Dictionary<string, object> objDiccionarioParametroSP;
@@ -29,32 +29,60 @@ namespace _03_SISTEMA.AccesoDatos
             objSGBD = new SGBD(objConfiguracion);
 
             objDiccionarioParametroSP = new Dictionary<string, object>();
-            objDiccionarioParametroSP.Add("NroDocumento", objDTO.NroDocumento);
-            objDiccionarioParametroSP.Add("TipoCuentaCorriente", objDTO.TipoCuentaCorriente);
-            objDiccionarioParametroSP.Add("TipoDocumento", objDTO.TipoDocumento);
-            objDiccionarioParametroSP.Add("NombreComercial", objDTO.NombreComercial);
+            objDiccionarioParametroSP.Add("CodEstado", objDTO.CodEstado);
+            objDiccionarioParametroSP.Add("CodTipoCuentaCorriente", objDTO.CodTipoCuentaCorriente);
+            objDiccionarioParametroSP.Add("CodTipoDocumento", objDTO.CodTipoDocumento);
+            objDiccionarioParametroSP.Add("CodTipoPersona", objDTO.CodTipoPersona);
             objDiccionarioParametroSP.Add("Correo", objDTO.Correo);
-            objDiccionarioParametroSP.Add("Estado", objDTO.Estado);
-            objDiccionarioParametroSP.Add("Mensaje", objDTO.Mensaje);
+            objDiccionarioParametroSP.Add("Direccion", objDTO.Direccion);
+            objDiccionarioParametroSP.Add("NombreComercial", objDTO.NombreComercial);
+            objDiccionarioParametroSP.Add("NroDocumento", objDTO.NroDocumento);
+            objDiccionarioParametroSP.Add("RazonSocial", objDTO.RazonSocial);
+            objDiccionarioParametroSP.Add("Telefono", objDTO.Telefono);
+
             return await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Fila<DTO_Respuesta>("pa_GrabarCuentaCorriente", objDiccionarioParametroSP);
+        }
+
+        public async Task<DTO_Respuesta> Fun_Actualizar_CuentaCorriente(EN_CuentaCorriente objDTO)
+        {
+            SGBD objSGBD = null;
+            Dictionary<string, object> objDiccionarioParametroSP;
+
+            objSGBD = new SGBD(objConfiguracion);
+
+            objDiccionarioParametroSP = new Dictionary<string, object>();
+            objDiccionarioParametroSP.Add("CodEstado", objDTO.CodEstado);
+            objDiccionarioParametroSP.Add("CodCuentaCorriente", objDTO.CodCuentaCorriente);
+            objDiccionarioParametroSP.Add("CodTipoCuentaCorriente", objDTO.CodTipoCuentaCorriente);
+            objDiccionarioParametroSP.Add("CodTipoDocumento", objDTO.CodTipoDocumento);
+            objDiccionarioParametroSP.Add("CodTipoPersona", objDTO.CodTipoPersona);
+            objDiccionarioParametroSP.Add("Correo", objDTO.Correo);
+            objDiccionarioParametroSP.Add("Direccion", objDTO.Direccion);
+            objDiccionarioParametroSP.Add("NombreComercial", objDTO.NombreComercial);
+            objDiccionarioParametroSP.Add("NroDocumento", objDTO.NroDocumento);
+            objDiccionarioParametroSP.Add("RazonSocial", objDTO.RazonSocial);
+            objDiccionarioParametroSP.Add("Telefono", objDTO.Telefono);
+
+            return await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Fila<DTO_Respuesta>("pa_UpdateCuentaCorriente", objDiccionarioParametroSP);
         }
 
 
 
-        public async Task<List<EN_CuentaCorriente>> Fun_Listar_CuentaCorriente( DTO_CuentaCorrienteFiltro objDTO)
+
+        public async Task<List<DTO_CuentaCorrienteListar>> Fun_Listar_CuentaCorriente( DTO_CuentaCorrienteFiltro objDTO)
         {
             SGBD objSGBD = null;
             Dictionary<string, object> objDiccionarioParametroSP;
 
-            List<EN_CuentaCorriente> objListaEntidad;
+            List<DTO_CuentaCorrienteListar> objListaEntidad;
             objSGBD = new SGBD(objConfiguracion);
 
             objDiccionarioParametroSP = new Dictionary<string, object>();
             objDiccionarioParametroSP.Add("Descripcion", objDTO.Descripcion);
-            objDiccionarioParametroSP.Add("TipoCuentaCorriente", objDTO.TipoCuentaCorriente);
-            objDiccionarioParametroSP.Add("TipoDocumento", objDTO.TipoDocumento);
-            objDiccionarioParametroSP.Add("Estado", objDTO.Estado);
-            objListaEntidad = await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Tabla<EN_CuentaCorriente>("pa_Listar_CuentaCorriente", null);
+            objDiccionarioParametroSP.Add("CodTipoCuentaCorriente", objDTO.CodTipoCuentaCorriente);
+            objDiccionarioParametroSP.Add("CodTipoDocumento", objDTO.CodTipoDocumento);
+            objDiccionarioParametroSP.Add("CodEstado", objDTO.CodEstado);
+            objListaEntidad = await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Tabla<DTO_CuentaCorrienteListar>("pa_Listar_CuentaCorriente", objDiccionarioParametroSP);
 
             return objListaEntidad;
 
@@ -74,7 +102,7 @@ namespace _03_SISTEMA.AccesoDatos
             return await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Fila<DTO_Respuesta>("pa_EliminarCuentaCorriente", objDiccionarioParametroSP);
         }
 
-        public async Task<EN_CuentaCorriente> Fun_Traer_CuentaCorriente(DTO_CuentaCorrienteId objDTO)
+        public async Task<EN_CuentaCorriente> Fun_Traer_CuentaCorriente(EN_CuentaCorriente objDTO)
         {
             SGBD objSGBD = null;
             Dictionary<string, object> objDiccionarioParametroSP;
@@ -83,7 +111,6 @@ namespace _03_SISTEMA.AccesoDatos
 
             objDiccionarioParametroSP = new Dictionary<string, object>();
             objDiccionarioParametroSP.Add("CodCuentaCorriente", objDTO.CodCuentaCorriente);
-            objDiccionarioParametroSP.Add("Mensaje", objDTO.Mensaje);
             objListaEntidad = await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Fila<EN_CuentaCorriente>("pa_Traer_CuentaCorriente", objDiccionarioParametroSP);
 
             return objListaEntidad;

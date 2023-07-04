@@ -19,13 +19,19 @@ namespace _04_SISTEMA.LogicaNegocios
             this.objConfiguracion = objConfiguracion;
         }
 
-        public async Task<DTO_Respuesta> Fun_Agregar_CuentaCorriente(DTO_CuentaCorriente objDTO)
+        public async Task<DTO_Respuesta> Fun_Agregar_CuentaCorriente(EN_CuentaCorriente objDTO)
         {
             var objCargoAD = new CuentaCorrienteAD(objConfiguracion);
             return await objCargoAD.Fun_Agregar_CuentaCorriente(objDTO);
         }
 
-        public async Task<List<EN_CuentaCorriente>> Fun_Listar_CuentaCorriente(DTO_CuentaCorrienteFiltro objParametroDTO)
+        public async Task<DTO_Respuesta> Fun_Actualizar_CuentaCorriente(EN_CuentaCorriente objDTO)
+        {
+            var objCargoAD = new CuentaCorrienteAD(objConfiguracion);
+            return await objCargoAD.Fun_Actualizar_CuentaCorriente(objDTO);
+        }
+
+        public async Task<List<DTO_CuentaCorrienteListar>> Fun_Listar_CuentaCorriente(DTO_CuentaCorrienteFiltro objParametroDTO)
         {
             //traemos del acceso a datos
             var objDistritoAD = new CuentaCorrienteAD(objConfiguracion);
@@ -39,7 +45,7 @@ namespace _04_SISTEMA.LogicaNegocios
             return await objCargoAD.Fun_Eliminar_CuentaCorriente(objParametroDTO);
         }
 
-        public async Task<EN_CuentaCorriente> Fun_Traer_CuentaCorriente(DTO_CuentaCorrienteId objParametroDTO)
+        public async Task<EN_CuentaCorriente> Fun_Traer_CuentaCorriente(EN_CuentaCorriente objParametroDTO)
         {
             //traemos del acceso a datos
             var objDistritoAD = new CuentaCorrienteAD(objConfiguracion);

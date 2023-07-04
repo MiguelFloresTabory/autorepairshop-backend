@@ -17,20 +17,7 @@ namespace _02_SISTEMA.EntidadesNegocios.Entidades
     }
 
 
-    public class DTO_UsuarioParametros
-    {
-        public string Correo { get; set; }
-        public string Clave { get; set; }
-
-    }
+   
 
 
-    public class DTO_UsuarioRespuesta
-    {
-        public int CodUsuario { get; set; }
-        public string Correo { get; set; }
-        public int CodEmpresa { get; set; }
-        public int CodSucursal { get; set; }
-
-    }
 }
