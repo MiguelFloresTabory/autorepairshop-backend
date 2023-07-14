@@ -90,6 +90,23 @@ namespace WebApiSistema.Controllers
             return objORespuesta;
         }
 
+        [HttpGet("AutoComplete")]
+        public async Task<ActionResult<List<DTO_CuentaCorrienteListar>>> Fun_Listar_CuentaCorrienteAutoComplete([FromQuery] DTO_CuentaCorrienteParams ObjFiltro)
+        {
+
+            var objOperacionLN = new LN_CuentaCorriente(objConfiguration);
+            var objListaEntidadEN = await objOperacionLN.Fun_Listar_CuentaCorrienteAutoComplete(ObjFiltro);
+            if (objListaEntidadEN == null)
+            {
+                return NotFound();
+            }
+
+            return objListaEntidadEN;
+        }
+
+
+        
+
     }
 
 

@@ -87,8 +87,25 @@ namespace _03_SISTEMA.AccesoDatos
             return objListaEntidad;
 
         }
+        public async Task<List<DTO_CuentaCorrienteListar>> Fun_Listar_CuentaCorrienteAutoComplete(DTO_CuentaCorrienteParams objParams)
+        {
+            SGBD objSGBD = null;
+            Dictionary<string, object> objDiccionarioParametroSP;
+
+            List<DTO_CuentaCorrienteListar> objListaEntidad;
+            objSGBD = new SGBD(objConfiguracion);
+
+            objDiccionarioParametroSP = new Dictionary<string, object>();
+            objDiccionarioParametroSP.Add("Descripcion", objParams.Descripcion);
+            objDiccionarioParametroSP.Add("CodTipoCuentaCorriente", objParams.CodTipoCuentaCorriente);
+            objListaEntidad = await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Tabla<DTO_CuentaCorrienteListar>("pa_Listar_CuentaCorrienteAutoComplete", objDiccionarioParametroSP);
+
+            return objListaEntidad;
+
+        }
 
 
+        
 
         public async Task<DTO_Respuesta> Fun_Eliminar_CuentaCorriente(DTO_CuentaCorrienteId Obsj)
         {

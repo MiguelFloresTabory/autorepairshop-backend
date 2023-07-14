@@ -53,6 +53,13 @@ namespace _04_SISTEMA.LogicaNegocios
             return objListaDistrito;
         }
 
+        public async Task<List<DTO_CuentaCorrienteListar>> Fun_Listar_CuentaCorrienteAutoComplete(DTO_CuentaCorrienteParams ObjParams)
+        {
+            //traemos del acceso a datos
+            var objDistritoAD = new CuentaCorrienteAD(objConfiguracion);
+            var objListaDistrito = await objDistritoAD.Fun_Listar_CuentaCorrienteAutoComplete(ObjParams);
+            return objListaDistrito;
+        }
 
 
     }

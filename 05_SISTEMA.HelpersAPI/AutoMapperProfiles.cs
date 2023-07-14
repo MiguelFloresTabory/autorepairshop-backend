@@ -24,7 +24,8 @@ namespace _05_SISTEMA.HelpersAPI
             CreateMap<EN_CuentaCorriente, DTO_CuentaCorriente>().ReverseMap();
             CreateMap<EN_CuentaCorriente, DTO_CuentaCorrienteFiltro>().ReverseMap();
             CreateMap<EN_CuentaCorriente, DTO_CuentaCorrienteActualizar>().ReverseMap();
-            
+            CreateMap<EN_Producto, DTO_Producto>().ReverseMap();
+
         }
     }
 }

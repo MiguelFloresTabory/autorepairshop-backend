@@ -45,6 +45,13 @@ namespace _02_SISTEMA.EntidadesNegocios.DTO
         public int CodEstado { get; set; }
     }
 
+    public class DTO_CuentaCorrienteParams
+    {
+        //Nombre comercial / Nro documento
+        public string Descripcion { get; set; }
+        public int CodTipoCuentaCorriente { get; set; }
+    }
+
     public class DTO_CuentaCorrienteId
     {
         public int CodCuentaCorriente { get; set; }
@@ -60,6 +67,7 @@ namespace _02_SISTEMA.EntidadesNegocios.DTO
         public string RazonSocial { get; set; }
         public string Correo { get; set; }
         public string Direccion { get; set; }
+        public string Descripcion { get; set; }
         public string Telefono { get; set; }
         public string Estado { get; set; }
         public string TipoPersona { get; set; }
