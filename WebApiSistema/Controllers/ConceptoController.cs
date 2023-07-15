@@ -26,7 +26,20 @@ namespace WebApiSistema.Controllers
             this.objMapper = objMapper;
         }
 
-       
+        //[HttpGet]
+        //public async Task<ActionResult<DTO_Respuesta>> Fun_Listar_ConceptoDet([FromQuery] DTO_DocumentoVentaGrabar ObjFiltro)
+        //{
+
+        //    var objOperacionLN = new LN_CuentaCorriente(objConfiguration);
+        //    var objListaEntidadEN = await objOperacionLN.Fun_Listar_ConceptoDet(ObjFiltro);
+        //    if (objListaEntidadEN == null)
+        //    {
+        //        return NotFound();
+        //    }
+
+        //    return objListaEntidadEN;
+        //}
+
 
     }
 

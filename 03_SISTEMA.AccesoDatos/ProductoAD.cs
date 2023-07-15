@@ -74,6 +74,7 @@ namespace _03_SISTEMA.AccesoDatos
 
             objDiccionarioParametroSP = new Dictionary<string, object>();
             objDiccionarioParametroSP.Add("CodProducto", objEntidad.CodProducto);
+            objDiccionarioParametroSP.Add("CodAlmacen", objEntidad.CodAlmacen);
 
             return await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Fila<DTO_Respuesta>("pa_EliminarProducto", objDiccionarioParametroSP);
         }
@@ -97,6 +98,9 @@ namespace _03_SISTEMA.AccesoDatos
             objDiccionarioParametroSP.Add("Descripcion", objEntidad.Descripcion);
             objDiccionarioParametroSP.Add("CodEstado", objEntidad.CodEstado);
             objDiccionarioParametroSP.Add("Modelo", objEntidad.Modelo);
+            objDiccionarioParametroSP.Add("Stock", objEntidad.Stock);
+            objDiccionarioParametroSP.Add("StockMaximo", objEntidad.StockMaximo);
+            objDiccionarioParametroSP.Add("StockMinimo", objEntidad.StockMinimo);
             objDiccionarioParametroSP.Add("CodAlmacen", objEntidad.CodAlmacen);
 
             return await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Fila<DTO_Respuesta>("pa_UpdateProducto", objDiccionarioParametroSP);
@@ -112,6 +116,7 @@ namespace _03_SISTEMA.AccesoDatos
             objDiccionarioParametroSP = new Dictionary<string, object>();
             objDiccionarioParametroSP.Add("Descripcion", objProducto.Descripcion);
             objDiccionarioParametroSP.Add("FlagServicio", objProducto.FlagServicio);
+            objDiccionarioParametroSP.Add("CodAlmacen", objProducto.CodAlmacen);
 
             return await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Tabla<DTO_Producto>("pa_Listar_ProductosAgregar", objDiccionarioParametroSP);
         }

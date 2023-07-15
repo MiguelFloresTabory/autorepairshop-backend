@@ -12,6 +12,7 @@ namespace _02_SISTEMA.EntidadesNegocios.DTO
         public int CodProducto { get; set; }
         public string CodigoInterno { get; set; }
         public string CodigoAlternativo { get; set; }
+        public int CodTipoProducto { get; set; }
         public string Descripcion { get; set; }
         public int CodFamilia { get; set; }
         public int CodEmpresa { get; set; }
@@ -45,11 +46,13 @@ namespace _02_SISTEMA.EntidadesNegocios.DTO
     {
         public string Descripcion { get; set; }
         public int FlagServicio { get; set; }
+        public int CodAlmacen { get; set; }
 
     }
     public class DTO_ProductoId
     {
         public int CodProducto { get; set; }
+        public int CodAlmacen { get; set; }
     }
 
 

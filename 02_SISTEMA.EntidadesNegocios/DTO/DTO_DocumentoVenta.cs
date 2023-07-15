@@ -34,6 +34,29 @@ namespace _02_SISTEMA.EntidadesNegocios.DTO
         
     }
 
+
+    public class DTO_DocumentoVentaGrabar
+    {
+        public int CodCliente { get; set; }
+        public int CodMoneda { get; set; }
+        public int CodTipoDoc { get; set; }
+        public string SerieDoc { get; set; }
+        public string NumeroDoc { get; set; }
+        public decimal SubTotal { get; set; }
+        public decimal Igv { get; set; }
+        public decimal Total { get; set; }
+        public int CodVendedor { get; set; }
+        public int CodFormaPago { get; set; }
+        public int CodAlmacen { get; set; }
+        public int CodEmpresa { get; set; }
+        public int CodUsuario { get; set; }
+        public string Jsondetalle { get; set; }
+
+    }
+
+
+
+
     public class DTO_DocumentoVentaPdf
     {
         public string SerieDoc { get; set; }

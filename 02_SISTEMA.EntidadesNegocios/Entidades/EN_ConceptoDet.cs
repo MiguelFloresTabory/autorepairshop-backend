@@ -16,4 +16,7 @@ namespace _02_SISTEMA.EntidadesNegocios.Entidades
         public int Estado { get; set; }
         public int Orden { get; set; }
     }
+
+
+
 }
