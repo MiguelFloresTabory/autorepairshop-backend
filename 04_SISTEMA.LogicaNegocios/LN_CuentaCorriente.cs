@@ -13,7 +13,7 @@ namespace _04_SISTEMA.LogicaNegocios
    public class LN_CuentaCorriente
     {
         private readonly IConfiguration objConfiguracion;
-
+        //Fun_Eliminar_DocumentoVenta
         public LN_CuentaCorriente(IConfiguration objConfiguracion)
         {
             this.objConfiguracion = objConfiguracion;

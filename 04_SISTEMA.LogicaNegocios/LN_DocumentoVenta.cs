@@ -25,6 +25,23 @@ namespace _04_SISTEMA.LogicaNegocios
             return await objCargoAD.Fun_Agregar_DocumentoVenta(objParametroDTO);
         }
 
+        public async Task<DTO_Respuesta> Fun_Editar_DocumentoVenta(DTO_DocumentoVentaGrabar objParametroDTO)
+        {
+            var objCargoAD = new DocumentoVentaAD(objConfiguracion);
+            return await objCargoAD.Fun_Editar_DocumentoVenta(objParametroDTO);
+        }
+        public async Task<List<DTO_DocumentoVentaListar>> Fun_Listar_DocumentoVenta(DTO_DocumentoVentaParamConsulta objParametroDTO)
+        {
+            var objCargoAD = new DocumentoVentaAD(objConfiguracion);
+            return await objCargoAD.Fun_Listar_DocumentoVenta(objParametroDTO);
+        }
+
+
+        public async Task<DTO_Respuesta> Fun_Anular_DocumentoVenta(DTO_DocumentoVentaParamEliminar objParametroDTO)
+        {
+            var objCargoAD = new DocumentoVentaAD(objConfiguracion);
+            return await objCargoAD.Fun_Anular_DocumentoVenta(objParametroDTO);
+        }
 
     }
 }

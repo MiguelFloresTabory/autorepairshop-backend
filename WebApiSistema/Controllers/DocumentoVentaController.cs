@@ -38,6 +38,41 @@ namespace WebApiSistema.Controllers
             return objORespuesta;
         }
 
+        [HttpPut]
+        public async Task<ActionResult<DTO_Respuesta>> Fun_Editar_DocumentoVenta([FromBody] DTO_DocumentoVentaGrabar objCreacionDTO)
+        {
+            var objOperacionLN = new LN_DocumentoVenta(objConfiguration);
+            var objORespuesta = await objOperacionLN.Fun_Editar_DocumentoVenta(objCreacionDTO);
+            if (objORespuesta == null)
+            {
+                return NotFound();
+            }
+            return objORespuesta;
+        }
+
+
+
+
+        [HttpGet("Listar")]
+        public async Task<ActionResult<List<DTO_DocumentoVentaListar>>> Fun_Listar_DocumentoVenta([FromQuery] DTO_DocumentoVentaParamConsulta objCreacionDTO)
+        {
+            var objOperacionLN = new LN_DocumentoVenta(objConfiguration);
+            var objORespuesta = await objOperacionLN.Fun_Listar_DocumentoVenta(objCreacionDTO);
+            if (objORespuesta == null)
+            {
+                return NotFound();
+            }
+            return objORespuesta;
+        }
+
+
+        [HttpDelete]
+        public async Task<ActionResult<DTO_Respuesta>> Fun_Anular_DocumentoVenta([FromBody] DTO_DocumentoVentaParamEliminar CuentaCorriente)
+        {
+            var objOperacionLN = new LN_DocumentoVenta(objConfiguration);
+            return await objOperacionLN.Fun_Anular_DocumentoVenta(CuentaCorriente);
+        }
+
 
 
     }

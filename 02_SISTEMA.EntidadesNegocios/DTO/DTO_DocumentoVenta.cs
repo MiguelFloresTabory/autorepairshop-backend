@@ -33,10 +33,30 @@ namespace _02_SISTEMA.EntidadesNegocios.DTO
         public int Anio { get; set; }
         
     }
+    
+    public class DTO_DocumentoVentaParamConsulta
+    {
+        public string RazonSocial { get; set; }
+        public string Desde { get; set; }
+        public string Hasta { get; set; }
+        public string SerieDoc { get; set; }
+        public string NumeroDoc { get; set; }
+        public int CodFormaPago { get; set; }
+        public int CodDocumento { get; set; }
+        public int CodEstado { get; set; }
+    }
 
+    public class DTO_DocumentoVentaParamEliminar
+    {
+        public int CodDocVenta { get; set; }
+        public int CodUsuario { get; set; }
+        public int CodAlmacen { get; set; }
+    }
 
     public class DTO_DocumentoVentaGrabar
     {
+        
+        public int CodDocVenta { get; set; }
         public int CodCliente { get; set; }
         public int CodMoneda { get; set; }
         public int CodTipoDoc { get; set; }
@@ -53,11 +73,46 @@ namespace _02_SISTEMA.EntidadesNegocios.DTO
         public string Jsondetalle { get; set; }
 
     }
+     public class DTO_DocumentoVentaListar
+    {
+
+        public int CodDocVenta { get; set; }
+        public int CodCliente { get; set; }
+        public int CodMoneda { get; set; }
+        public int CodFormaPago { get; set; }
+        public string NumeroDoc { get; set; }
+        public string Direccion { get; set; }
+        public int CodVendedor { get; set; }
+        public string SerieDoc { get; set; }
+
+        public string Cliente { get; set; }
+        public string RazonSocial { get; set; }
+        public string FormaPago { get; set; }
+        public decimal Total { get; set; }
+        public decimal SubTotal { get; set; }
+
+        public decimal Igv { get; set; }
+        
+        public string Estado { get; set; }
+        // public List<DTO_DocumentoVentaDet> DocumentoVentaDets { get; set; }
+         public string DocVentaDets { get; set; }      
+
+        //datos usuario
+        public string Usuario { get; set; }
+        public string EditadoPor { get; set; }
+
+        public string AnuladoPor { get; set; }
+        //fecha en cadena
+        public string Emision { get; set; }
+        public string EditadoEnFecha { get; set; }
+        public string AnuladoEnFecha { get; set; }
 
 
 
 
-    public class DTO_DocumentoVentaPdf
+    }
+
+        public class DTO_DocumentoVentaPdf
     {
         public string SerieDoc { get; set; }
         public string NumeroDoc { get; set; }

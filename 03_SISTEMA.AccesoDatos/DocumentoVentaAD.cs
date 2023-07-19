@@ -47,5 +47,74 @@ namespace _03_SISTEMA.AccesoDatos
             return await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Fila<DTO_Respuesta>("pa_GrabarDocumentoVenta", objDiccionarioParametroSP);
         }
 
+        public async Task<DTO_Respuesta> Fun_Editar_DocumentoVenta(DTO_DocumentoVentaGrabar objDTO)
+        {
+            SGBD objSGBD = null;
+            Dictionary<string, object> objDiccionarioParametroSP;
+
+            objSGBD = new SGBD(objConfiguracion);
+
+            objDiccionarioParametroSP = new Dictionary<string, object>();
+            objDiccionarioParametroSP.Add("CodDocVenta", objDTO.CodDocVenta);
+            objDiccionarioParametroSP.Add("CodCliente", objDTO.CodCliente);
+            objDiccionarioParametroSP.Add("CodMoneda", objDTO.CodMoneda);
+            objDiccionarioParametroSP.Add("CodTipoDoc", objDTO.CodTipoDoc);
+            objDiccionarioParametroSP.Add("SerieDoc", objDTO.SerieDoc);
+            objDiccionarioParametroSP.Add("NumeroDoc", objDTO.NumeroDoc);
+            objDiccionarioParametroSP.Add("SubTotal", objDTO.SubTotal);
+            objDiccionarioParametroSP.Add("Total", objDTO.Total);
+            objDiccionarioParametroSP.Add("IGV", objDTO.Igv);
+            objDiccionarioParametroSP.Add("CodVendedor", objDTO.CodVendedor);
+            objDiccionarioParametroSP.Add("CodFormaPago", objDTO.CodFormaPago);
+            objDiccionarioParametroSP.Add("CodAlmacen", objDTO.CodAlmacen);
+            objDiccionarioParametroSP.Add("CodEmpresa", objDTO.CodEmpresa);
+            objDiccionarioParametroSP.Add("CodUsuario", objDTO.CodUsuario);
+            objDiccionarioParametroSP.Add("Jsondetalle", objDTO.Jsondetalle);
+
+            return await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Fila<DTO_Respuesta>("pa_EditarDocumentoVenta", objDiccionarioParametroSP);
+        }
+
+
+        public async Task<List<DTO_DocumentoVentaListar>> Fun_Listar_DocumentoVenta(DTO_DocumentoVentaParamConsulta objDTO)
+        {
+            SGBD objSGBD = null;
+            Dictionary<string, object> objDiccionarioParametroSP;
+
+            objSGBD = new SGBD(objConfiguracion);
+
+            objDiccionarioParametroSP = new Dictionary<string, object>();
+            objDiccionarioParametroSP.Add("RazonSocial", objDTO.RazonSocial);
+            objDiccionarioParametroSP.Add("Desde", objDTO.Desde);
+            objDiccionarioParametroSP.Add("Hasta", objDTO.Hasta);
+            objDiccionarioParametroSP.Add("SerieDoc", objDTO.SerieDoc);
+            objDiccionarioParametroSP.Add("@NumeroDoc", objDTO.NumeroDoc);
+            objDiccionarioParametroSP.Add("@CodFormaPago", objDTO.CodFormaPago);
+            objDiccionarioParametroSP.Add("@CodEstado", objDTO.CodEstado);
+            objDiccionarioParametroSP.Add("@CodTipoDoc", objDTO.CodDocumento);
+
+            return await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Tabla<DTO_DocumentoVentaListar>("pa_Listar_DocumentoVenta", objDiccionarioParametroSP);
+        }
+
+
+        public async Task<DTO_Respuesta> Fun_Anular_DocumentoVenta(DTO_DocumentoVentaParamEliminar objDTO)
+        {
+            SGBD objSGBD = null;
+            Dictionary<string, object> objDiccionarioParametroSP;
+
+            objSGBD = new SGBD(objConfiguracion);
+
+            objDiccionarioParametroSP = new Dictionary<string, object>();
+            objDiccionarioParametroSP.Add("CodDocVenta", objDTO.CodDocVenta);
+            objDiccionarioParametroSP.Add("CodAlmacen", objDTO.CodAlmacen);
+            objDiccionarioParametroSP.Add("CodUsuario", objDTO.CodUsuario);
+            
+
+            return await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Fila<DTO_Respuesta>("pa_Anular_DocumentoVenta", objDiccionarioParametroSP);
+        }
+
+        
+
+        //
+
     }
 }
