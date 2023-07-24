@@ -42,7 +42,7 @@ namespace _03_SISTEMA.AccesoDatos
             return await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Fila<DTO_Respuesta>("pa_GrabarVehiculo", objDiccionarioParametroSP);
         }
 
-        public async Task<List<DTO_Servicio>> Fun_Listar_Servicios(DTO_ServicioConsulta objProducto)
+        public async Task<List<DTO_Vehiculo>> Fun_Listar_Vehiculos(DTO_VehiculoParamConsulta objProducto)
         {
             SGBD objSGBD = null;
             Dictionary<string, object> objDiccionarioParametroSP;
@@ -53,11 +53,13 @@ namespace _03_SISTEMA.AccesoDatos
             objDiccionarioParametroSP.Add("Descripcion", objProducto.Descripcion);
             objDiccionarioParametroSP.Add("CodEstado", objProducto.CodEstado);
             objDiccionarioParametroSP.Add("CodAlmacen", objProducto.CodAlmacen);
+            objDiccionarioParametroSP.Add("CodTipoVehiculo", objProducto.CodTipoVehiculo);
 
-            return await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Tabla<DTO_Servicio>("pa_Listar_Servicios", objDiccionarioParametroSP);
+            return await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Tabla<DTO_Vehiculo>("pa_Listar_Vehiculos", objDiccionarioParametroSP);
         }
 
-        public async Task<DTO_Respuesta> Fun_Update_Servicio(DTO_Servicio objEntidad)
+
+        public async Task<DTO_Respuesta> Fun_Update_Vehiculos(DTO_VehiculoGrabar objEntidad)
         {
             SGBD objSGBD = null;
             Dictionary<string, object> objDiccionarioParametroSP;
@@ -65,64 +67,25 @@ namespace _03_SISTEMA.AccesoDatos
             objSGBD = new SGBD(objConfiguracion);
 
             objDiccionarioParametroSP = new Dictionary<string, object>();
-            objDiccionarioParametroSP.Add("CodServicio", objEntidad.CodProducto);
-            objDiccionarioParametroSP.Add("CodEmpresa", objEntidad.CodEmpresa);
-            objDiccionarioParametroSP.Add("CodigoInterno", objEntidad.CodigoInterno);
-            objDiccionarioParametroSP.Add("CodigoProducto", objEntidad.CodigoProducto);
-            objDiccionarioParametroSP.Add("Costo", objEntidad.Costo);
-            objDiccionarioParametroSP.Add("Descripcion", objEntidad.Descripcion);
-            objDiccionarioParametroSP.Add("CodAlmacen", objEntidad.CodAlmacen);
-            objDiccionarioParametroSP.Add("CodEstado", objEntidad.CodEstado);
-
-            
-
-            return await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Fila<DTO_Respuesta>("pa_UpdateServicio", objDiccionarioParametroSP);
-        }
-
-
-
-        public async Task<DTO_Respuesta> Fun_Eliminar_Servicio(DTO_ProductoId objEntidad)
-        {
-            SGBD objSGBD = null;
-            Dictionary<string, object> objDiccionarioParametroSP;
-
-            objSGBD = new SGBD(objConfiguracion);
-
-            objDiccionarioParametroSP = new Dictionary<string, object>();
-            objDiccionarioParametroSP.Add("CodProducto", objEntidad.CodProducto);
-            objDiccionarioParametroSP.Add("CodAlmacen", objEntidad.CodAlmacen);
-
-            return await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Fila<DTO_Respuesta>("pa_EliminarServicio", objDiccionarioParametroSP);
-        }
-
-        public async Task<DTO_Respuesta> Fun_Update_Servicio(DTO_Producto objEntidad)
-        {
-            SGBD objSGBD = null;
-            Dictionary<string, object> objDiccionarioParametroSP;
-
-            objSGBD = new SGBD(objConfiguracion);
-
-            objDiccionarioParametroSP = new Dictionary<string, object>();
-            objDiccionarioParametroSP.Add("CodEmpresa", objEntidad.CodEmpresa);
-            objDiccionarioParametroSP.Add("CodProducto", objEntidad.CodProducto);
-            objDiccionarioParametroSP.Add("CodFamilia", objEntidad.CodFamilia);
-            objDiccionarioParametroSP.Add("CodigoInterno", objEntidad.CodigoInterno);
-            objDiccionarioParametroSP.Add("CodigoProducto", objEntidad.CodigoProducto);
+            objDiccionarioParametroSP.Add("CodVehiculo", objEntidad.CodVehiculo);
+            objDiccionarioParametroSP.Add("Placa", objEntidad.Placa);
+            objDiccionarioParametroSP.Add("Chasis", objEntidad.Chasis);
+            objDiccionarioParametroSP.Add("CodCliente", objEntidad.CodCliente);
+            objDiccionarioParametroSP.Add("CodColor", objEntidad.CodColor);
+            objDiccionarioParametroSP.Add("NroMotor", objEntidad.NroMotor);
+            objDiccionarioParametroSP.Add("CodTipoVehiculo", objEntidad.CodTipoVehiculo);
+            objDiccionarioParametroSP.Add("FechaVctoSoat", objEntidad.FechaVctoSoat);
+            objDiccionarioParametroSP.Add("NroFlota", objEntidad.NroFlota);
             objDiccionarioParametroSP.Add("CodMarca", objEntidad.CodMarca);
-            objDiccionarioParametroSP.Add("Costo", objEntidad.Costo);
-            objDiccionarioParametroSP.Add("Precio", objEntidad.Precio);
-            objDiccionarioParametroSP.Add("Descripcion", objEntidad.Descripcion);
-            objDiccionarioParametroSP.Add("CodEstado", objEntidad.CodEstado);
-            objDiccionarioParametroSP.Add("Modelo", objEntidad.Modelo);
-            objDiccionarioParametroSP.Add("Stock", objEntidad.Stock);
-            objDiccionarioParametroSP.Add("StockMaximo", objEntidad.StockMaximo);
-            objDiccionarioParametroSP.Add("StockMinimo", objEntidad.StockMinimo);
-            objDiccionarioParametroSP.Add("CodAlmacen", objEntidad.CodAlmacen);
 
-            return await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Fila<DTO_Respuesta>("pa_UpdateProducto", objDiccionarioParametroSP);
+
+
+            return await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Fila<DTO_Respuesta>("pa_UpdateVehiculo", objDiccionarioParametroSP);
         }
 
-        public async Task<List<DTO_Producto>> Fun_Listar_ServicioAgregar(DTO_ProductoParametros objProducto)
+
+
+        public async Task<DTO_Respuesta> Fun_Eliminar_Vehiculo(DTO_VehiculoId objEntidad)
         {
             SGBD objSGBD = null;
             Dictionary<string, object> objDiccionarioParametroSP;
@@ -130,14 +93,31 @@ namespace _03_SISTEMA.AccesoDatos
             objSGBD = new SGBD(objConfiguracion);
 
             objDiccionarioParametroSP = new Dictionary<string, object>();
-            objDiccionarioParametroSP.Add("Descripcion", objProducto.Descripcion);
-            objDiccionarioParametroSP.Add("FlagServicio", objProducto.FlagServicio);
-            objDiccionarioParametroSP.Add("CodAlmacen", objProducto.CodAlmacen);
+            objDiccionarioParametroSP.Add("CodVehiculo", objEntidad.CodVehiculo);
+            objDiccionarioParametroSP.Add("CodAlmacen", objEntidad.CodAlmacen);
 
-            return await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Tabla<DTO_Producto>("pa_Listar_ProductosAgregar", objDiccionarioParametroSP);
+            return await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Fila<DTO_Respuesta>("pa_EliminarVehiculo", objDiccionarioParametroSP);
         }
 
-        
+
+        //
+
+        public async Task<List<DTO_Vehiculo>> Fun_Listar_VehiculoAutoComplete(DTO_VehiculoParams objParams)
+        {
+            SGBD objSGBD = null;
+            Dictionary<string, object> objDiccionarioParametroSP;
+
+            List<DTO_Vehiculo> objListaEntidad;
+            objSGBD = new SGBD(objConfiguracion);
+
+            objDiccionarioParametroSP = new Dictionary<string, object>();
+            objDiccionarioParametroSP.Add("Descripcion", objParams.Descripcion);
+            objListaEntidad = await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Tabla<DTO_Vehiculo>("pa_Listar_VehiculoAutoComplete", objDiccionarioParametroSP);
+
+            return objListaEntidad;
+
+        }
+
 
 
     }

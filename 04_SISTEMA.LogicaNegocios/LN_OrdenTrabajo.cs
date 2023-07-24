@@ -25,7 +25,7 @@ namespace _04_SISTEMA.LogicaNegocios
             return await objCargoAD.Fun_Agregar_OrdenTrabajo(objParametroDTO);
         }
 
-        public async Task<List<DTO_DocumentoVentaListar>> Fun_Listar_OrdenTrabajo(DTO_OrdenTrabajoParamConsulta objParametroDTO)
+        public async Task<List<DTO_OrdenTrabajoListar>> Fun_Listar_OrdenTrabajo(DTO_OrdenTrabajoParamConsulta objParametroDTO)
         {
             var objCargoAD = new OrdenTrabajoAD(objConfiguracion);
             return await objCargoAD.Fun_Listar_OrdenTrabajo(objParametroDTO);

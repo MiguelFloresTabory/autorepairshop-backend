@@ -105,10 +105,6 @@ namespace WebApiSistema.Controllers
         {
             var objOperacionLN = new LN_DocumentoVenta(objConfiguration);
             var objORespuesta = await objOperacionLN.Fun_TraerObjetoDocVenta(objParam);
-            if (objORespuesta == null)
-            {
-                return NotFound();
-            }
             return objORespuesta;
         }
 

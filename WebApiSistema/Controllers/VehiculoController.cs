@@ -40,11 +40,11 @@ namespace WebApiSistema.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<List<DTO_Servicio>>> Fun_Listar_Servicios([FromQuery] DTO_ServicioConsulta objFiltro)
+        public async Task<ActionResult<List<DTO_Vehiculo>>> Fun_Listar_Vehiculos([FromQuery] DTO_VehiculoParamConsulta objFiltro)
         {
 
-            var objOperacionLN = new LN_Servicio(objConfiguration);
-            var objORespuesta = await objOperacionLN.Fun_Listar_Servicios(objFiltro);
+            var objOperacionLN = new LN_Vehiculo(objConfiguration);
+            var objORespuesta = await objOperacionLN.Fun_Listar_Vehiculos(objFiltro);
 
             if (objORespuesta == null)
             {
@@ -55,10 +55,10 @@ namespace WebApiSistema.Controllers
         }
 
         [HttpPut]
-        public async Task<ActionResult<DTO_Respuesta>> Fun_Update_Servicio([FromBody] DTO_Servicio objCreacionDTO)
+        public async Task<ActionResult<DTO_Respuesta>> Fun_Update_Vehiculos([FromBody] DTO_VehiculoGrabar objCreacionDTO)
         {
-            var objOperacionLN = new LN_Servicio(objConfiguration);
-            var objORespuesta = await objOperacionLN.Fun_Update_Servicio(objCreacionDTO);
+            var objOperacionLN = new LN_Vehiculo(objConfiguration);
+            var objORespuesta = await objOperacionLN.Fun_Update_Vehiculos(objCreacionDTO);
             if (objORespuesta == null)
             {
                 return NotFound();
@@ -69,29 +69,25 @@ namespace WebApiSistema.Controllers
 
 
         [HttpDelete]
-        public async Task<ActionResult<DTO_Respuesta>> Fun_Eliminar_Servicio([FromBody] DTO_ProductoId obj)
+        public async Task<ActionResult<DTO_Respuesta>> Fun_Eliminar_Vehiculo([FromBody] DTO_VehiculoId obj)
         {
-            var objOperacionLN = new LN_Servicio(objConfiguration);
-            return await objOperacionLN.Fun_Eliminar_Servicio(obj);
+            var objOperacionLN = new LN_Vehiculo(objConfiguration);
+            return await objOperacionLN.Fun_Eliminar_Vehiculo(obj);
         }
 
-   
-        [HttpGet("ListarProductosAgregar")]
-        public async Task<ActionResult<List<DTO_Producto>>> Fun_Listar_ProductosAgregar([FromQuery] DTO_ProductoParametros objFiltro)
+        [HttpGet("AutoComplete")]
+        public async Task<ActionResult<List<DTO_Vehiculo>>> Fun_Listar_VehiculoAutoComplete([FromQuery] DTO_VehiculoParams ObjFiltro)
         {
 
-            var objOperacionLN = new LN_Producto(objConfiguration);
-            var objORespuesta = await objOperacionLN.Fun_Listar_ProductosAgregar(objFiltro);
-
-            if (objORespuesta == null)
+            var objOperacionLN = new LN_Vehiculo(objConfiguration);
+            var objListaEntidadEN = await objOperacionLN.Fun_Listar_VehiculoAutoComplete(ObjFiltro);
+            if (objListaEntidadEN == null)
             {
                 return NotFound();
             }
 
-            return objORespuesta;
+            return objListaEntidadEN;
         }
-
-
 
 
     }

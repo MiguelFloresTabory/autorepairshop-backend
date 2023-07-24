@@ -29,24 +29,25 @@ namespace _03_SISTEMA.AccesoDatos
             objSGBD = new SGBD(objConfiguracion);
 
             objDiccionarioParametroSP = new Dictionary<string, object>();
-            objDiccionarioParametroSP.Add("CodCliente", objDTO.CodCliente);
+            objDiccionarioParametroSP.Add("CodVehiculo", objDTO.CodVehiculo);
             objDiccionarioParametroSP.Add("CodMoneda", objDTO.CodMoneda);
             objDiccionarioParametroSP.Add("SerieDoc", objDTO.SerieDoc);
             objDiccionarioParametroSP.Add("NumeroDoc", objDTO.NumeroDoc);
             objDiccionarioParametroSP.Add("SubTotal", objDTO.SubTotal);
             objDiccionarioParametroSP.Add("Total", objDTO.Total);
             objDiccionarioParametroSP.Add("IGV", objDTO.Igv);
+
             objDiccionarioParametroSP.Add("CodFormaPago", objDTO.CodFormaPago);
             objDiccionarioParametroSP.Add("CodAlmacen", objDTO.CodAlmacen);
             objDiccionarioParametroSP.Add("CodEmpresa", objDTO.CodEmpresa);
             objDiccionarioParametroSP.Add("CodUsuario", objDTO.CodUsuario);
             objDiccionarioParametroSP.Add("Jsondetalle", objDTO.Jsondetalle);
             objDiccionarioParametroSP.Add("CodCotizacion", objDTO.CodCotizacion);
+
             objDiccionarioParametroSP.Add("CodMecanico1", objDTO.CodMecanico1);
             objDiccionarioParametroSP.Add("CodMecanico2", objDTO.CodMecanico2);
             objDiccionarioParametroSP.Add("CodMecanico3", objDTO.CodMecanico3);
             objDiccionarioParametroSP.Add("FechaIngresoCadena", objDTO.FechaIngresoCadena);
-            objDiccionarioParametroSP.Add("FechaEmisionCadena", objDTO.FechaEmisionCadena);
             objDiccionarioParametroSP.Add("FechaSalidaCadena", objDTO.FechaSalidaCadena);
             objDiccionarioParametroSP.Add("FlagInicio", objDTO.FlagInicio);
 
@@ -55,7 +56,7 @@ namespace _03_SISTEMA.AccesoDatos
             return await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Fila<DTO_Respuesta>("pa_GrabarOrdenTrabajo", objDiccionarioParametroSP);
         }
 
-        public async Task<List<DTO_DocumentoVentaListar>> Fun_Listar_OrdenTrabajo(DTO_OrdenTrabajoParamConsulta objDTO)
+        public async Task<List<DTO_OrdenTrabajoListar>> Fun_Listar_OrdenTrabajo(DTO_OrdenTrabajoParamConsulta objDTO)
         {
             SGBD objSGBD = null;
             Dictionary<string, object> objDiccionarioParametroSP;
@@ -63,16 +64,16 @@ namespace _03_SISTEMA.AccesoDatos
             objSGBD = new SGBD(objConfiguracion);
 
             objDiccionarioParametroSP = new Dictionary<string, object>();
-            objDiccionarioParametroSP.Add("RazonSocial", objDTO.RazonSocial);
+            objDiccionarioParametroSP.Add("Descripcion", objDTO.Descripcion);
             objDiccionarioParametroSP.Add("Desde", objDTO.Desde);
             objDiccionarioParametroSP.Add("Hasta", objDTO.Hasta);
             objDiccionarioParametroSP.Add("SerieDoc", objDTO.SerieDoc);
-            objDiccionarioParametroSP.Add("@NumeroDoc", objDTO.NumeroDoc);
-            objDiccionarioParametroSP.Add("@CodFormaPago", objDTO.CodFormaPago);
-            objDiccionarioParametroSP.Add("@CodEstado", objDTO.CodEstado);
-            objDiccionarioParametroSP.Add("@CodTipoDoc", objDTO.CodDocumento);
+            objDiccionarioParametroSP.Add("NumeroDoc", objDTO.NumeroDoc);
+            objDiccionarioParametroSP.Add("CodFormaPago", objDTO.CodFormaPago);
+            objDiccionarioParametroSP.Add("CodEstado", objDTO.CodEstado);
+            objDiccionarioParametroSP.Add("CodTipoDoc", objDTO.CodDocumento);
 
-            return await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Tabla<DTO_DocumentoVentaListar>("pa_Listar_OrdenTrabajo", objDiccionarioParametroSP);
+            return await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Tabla<DTO_OrdenTrabajoListar>("pa_Listar_OrdenTrabajo", objDiccionarioParametroSP);
         }
 
 

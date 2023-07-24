@@ -30,6 +30,7 @@ namespace _03_SISTEMA.AccesoDatos
 
             objDiccionarioParametroSP = new Dictionary<string, object>();
             objDiccionarioParametroSP.Add("CodCliente", objDTO.CodCliente);
+            objDiccionarioParametroSP.Add("CodVehiculo", objDTO.CodVehiculo);
             objDiccionarioParametroSP.Add("CodMoneda", objDTO.CodMoneda);
             objDiccionarioParametroSP.Add("CodTipoDoc", objDTO.CodTipoDoc);
             objDiccionarioParametroSP.Add("SerieDoc", objDTO.SerieDoc);
@@ -83,6 +84,7 @@ namespace _03_SISTEMA.AccesoDatos
 
             objDiccionarioParametroSP = new Dictionary<string, object>();
             objDiccionarioParametroSP.Add("CodDocVenta", objDTO.CodDocVenta);
+            objDiccionarioParametroSP.Add("CodVehiculo", objDTO.CodVehiculo);
             objDiccionarioParametroSP.Add("CodCliente", objDTO.CodCliente);
             objDiccionarioParametroSP.Add("CodMoneda", objDTO.CodMoneda);
             objDiccionarioParametroSP.Add("CodTipoDoc", objDTO.CodTipoDoc);
@@ -114,10 +116,10 @@ namespace _03_SISTEMA.AccesoDatos
             objDiccionarioParametroSP.Add("Desde", objDTO.Desde);
             objDiccionarioParametroSP.Add("Hasta", objDTO.Hasta);
             objDiccionarioParametroSP.Add("SerieDoc", objDTO.SerieDoc);
-            objDiccionarioParametroSP.Add("@NumeroDoc", objDTO.NumeroDoc);
-            objDiccionarioParametroSP.Add("@CodFormaPago", objDTO.CodFormaPago);
-            objDiccionarioParametroSP.Add("@CodEstado", objDTO.CodEstado);
-            objDiccionarioParametroSP.Add("@CodTipoDoc", objDTO.CodDocumento);
+            objDiccionarioParametroSP.Add("NumeroDoc", objDTO.NumeroDoc);
+            objDiccionarioParametroSP.Add("CodFormaPago", objDTO.CodFormaPago);
+            objDiccionarioParametroSP.Add("CodEstado", objDTO.CodEstado);
+            objDiccionarioParametroSP.Add("CodTipoDoc", objDTO.CodDocumento);
 
             return await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Tabla<DTO_DocumentoVentaListar>("pa_Listar_DocumentoVenta", objDiccionarioParametroSP);
         }

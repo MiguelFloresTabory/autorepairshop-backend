@@ -58,7 +58,7 @@ namespace _02_SISTEMA.EntidadesNegocios.DTO
 
     public class DTO_DocumentoVentaGrabar
     {
-        
+        public int CodVehiculo { get; set; }
         public int CodDocVenta { get; set; }
         public int CodCliente { get; set; }
         public int CodCotizacion { get; set; }
@@ -111,6 +111,10 @@ namespace _02_SISTEMA.EntidadesNegocios.DTO
         public string Emision { get; set; }
         public string EditadoEnFecha { get; set; }
         public string AnuladoEnFecha { get; set; }
+
+        //TATOS VEHICULO
+        public int CodVehiculo { get; set; }
+        public string Vehiculo { get; set; }
 
 
 
@@ -204,6 +208,8 @@ namespace _02_SISTEMA.EntidadesNegocios.DTO
         public decimal Total { get; set; }
         public int FlagConIgv { get; set; }
         public string DocVentaDets { get; set; }
+        public int CodVehiculo { get; set; }
+        public string Vehiculo { get; set; }
 
     }
 

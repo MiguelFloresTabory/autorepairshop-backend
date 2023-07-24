@@ -39,13 +39,13 @@ namespace WebApiSistema.Controllers
         }
 
         [HttpGet("Listar")]
-        public async Task<ActionResult<List<DTO_DocumentoVentaListar>>> Fun_Listar_OrdenTrabajo([FromQuery] DTO_OrdenTrabajoParamConsulta objCreacionDTO)
+        public async Task<ActionResult<List<DTO_OrdenTrabajoListar>>> Fun_Listar_OrdenTrabajo([FromQuery] DTO_OrdenTrabajoParamConsulta objCreacionDTO)
         {
             var objOperacionLN = new LN_OrdenTrabajo(objConfiguration);
             var objORespuesta = await objOperacionLN.Fun_Listar_OrdenTrabajo(objCreacionDTO);
             if (objORespuesta == null)
             {
-                return NotFound();
+                return new List<DTO_OrdenTrabajoListar>();
             }
             return objORespuesta;
         }

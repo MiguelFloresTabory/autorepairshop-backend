@@ -38,6 +38,7 @@ namespace _02_SISTEMA.EntidadesNegocios.Entidades
     public class DTO_OrdenTrabajoGrabar
     {
         public int CodAlmacen { get; set; }
+        public int CodVehiculo { get; set; }
         public int CodEmpresa { get; set; }
         public string SerieDoc { get; set; }
         public string NumeroDoc { get; set; }
@@ -69,7 +70,7 @@ namespace _02_SISTEMA.EntidadesNegocios.Entidades
 
     public class DTO_OrdenTrabajoParamConsulta
     {
-        public string RazonSocial { get; set; }
+        public string Descripcion { get; set; }
         public string Desde { get; set; }
         public string Hasta { get; set; }
         public string SerieDoc { get; set; }
@@ -83,11 +84,15 @@ namespace _02_SISTEMA.EntidadesNegocios.Entidades
     public class DTO_OrdenTrabajoListar
     {
 
-        public int CodDocVenta { get; set; }
+        public int CodOrdenTrabajo { get; set; }
         public int CodCliente { get; set; }
+        public int CodVehiculo { get; set; }
         public int CodMoneda { get; set; }
         public int CodFormaPago { get; set; }
         public string NumeroDoc { get; set; }
+
+        public string Mecanicos { get; set; }
+        public string Placa { get; set; }
         public string Direccion { get; set; }
         
         public string SerieDoc { get; set; }
@@ -109,12 +114,12 @@ namespace _02_SISTEMA.EntidadesNegocios.Entidades
 
         public string AnuladoPor { get; set; }
         //fecha en cadena
-        public string Emision { get; set; }
+        public string FechaEmision { get; set; }
         public string EditadoEnFecha { get; set; }
         public string AnuladoEnFecha { get; set; }
 
-        public string FechaIngresoCadena { get; set; }
-        public string FechaSalidaCadena { get; set; }
+        public string FechaIngreso{ get; set; }
+        public string FechaSalida { get; set; }
 
         public int CodMecanico1 { get; set; }
         public int CodMecanico2 { get; set; }
