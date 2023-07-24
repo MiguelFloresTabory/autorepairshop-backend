@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace _02_SISTEMA.EntidadesNegocios.DTO
+﻿namespace _02_SISTEMA.EntidadesNegocios.DTO
 {
     public class DTO_Producto
     {
@@ -28,7 +22,7 @@ namespace _02_SISTEMA.EntidadesNegocios.DTO
         public int StockMaximo { get; set; }
         public int StockMinimo { get; set; }
         public int CodAlmacen { get; set; }
-        
+
 
     }
 
@@ -55,6 +49,30 @@ namespace _02_SISTEMA.EntidadesNegocios.DTO
         public int CodAlmacen { get; set; }
     }
 
+
+
+    public class DTO_Servicio
+    {
+        public int CodEmpresa { get; set; }
+        public string CodigoProducto { get; set; }
+        public int CodProducto { get; set; }
+
+        public string CodigoInterno { get; set; }
+
+        public string CodigoAlternativo { get; set; }
+        public decimal Costo { get; set; }
+        public string Descripcion { get; set; }
+        public int CodAlmacen { get; set; }
+
+        public int CodEstado { get; set; }
+    }
+
+    public class DTO_ServicioConsulta
+    {
+        public int CodEstado { get; set; }
+        public string Descripcion { get; set; }
+        public int CodAlmacen { get; set; }
+    }
 
 
 

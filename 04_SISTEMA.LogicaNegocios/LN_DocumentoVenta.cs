@@ -18,12 +18,19 @@ namespace _04_SISTEMA.LogicaNegocios
         {
             this.objConfiguracion = objConfiguracion;
         }
-
+        
         public async Task<DTO_Respuesta> Fun_Agregar_DocumentoVenta(DTO_DocumentoVentaGrabar objParametroDTO)
         {
             var objCargoAD = new DocumentoVentaAD(objConfiguracion);
             return await objCargoAD.Fun_Agregar_DocumentoVenta(objParametroDTO);
         }
+        public async Task<DTO_Respuesta> Fun_Agregar_DocumentoVentaFactura(DTO_DocumentoVentaGrabar objParametroDTO)
+        {
+            var objCargoAD = new DocumentoVentaAD(objConfiguracion);
+            return await objCargoAD.Fun_Agregar_DocumentoVentaFactura(objParametroDTO);
+        }
+
+        
 
         public async Task<DTO_Respuesta> Fun_Editar_DocumentoVenta(DTO_DocumentoVentaGrabar objParametroDTO)
         {
@@ -42,6 +49,21 @@ namespace _04_SISTEMA.LogicaNegocios
             var objCargoAD = new DocumentoVentaAD(objConfiguracion);
             return await objCargoAD.Fun_Anular_DocumentoVenta(objParametroDTO);
         }
+
+      
+        public async Task<DocumentoVentaPdfVista> Fun_GenerarDocumentoVentaPDF(int CodDocVenta)
+        {
+            var objCargoAD = new DocumentoVentaAD(objConfiguracion);
+            return await objCargoAD.Fun_GenerarDocumentoVentaPDF(CodDocVenta);
+        }
+        public async Task<DocumentoVentaCotizacion> Fun_TraerObjetoDocVenta( DocumentoVentaCotizacionParam objParam)
+        {
+            var objCargoAD = new DocumentoVentaAD(objConfiguracion);
+            return await objCargoAD.Fun_TraerObjetoDocVenta(objParam);
+        }
+
+
+        //
 
     }
 }

@@ -26,9 +26,6 @@ namespace _02_SISTEMA.EntidadesNegocios.Entidades
         public decimal Precio { get; set; }
 
 
-        
-
-
     }
 
 

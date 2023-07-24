@@ -38,6 +38,18 @@ namespace WebApiSistema.Controllers
             return objORespuesta;
         }
 
+        [HttpPost("GrabarFactura")]
+        public async Task<ActionResult<DTO_Respuesta>> Fun_Agregar_DocumentoVentaFactura([FromBody] DTO_DocumentoVentaGrabar objCreacionDTO)
+        {
+            var objOperacionLN = new LN_DocumentoVenta(objConfiguration);
+            var objORespuesta = await objOperacionLN.Fun_Agregar_DocumentoVentaFactura(objCreacionDTO);
+            if (objORespuesta == null)
+            {
+                return NotFound();
+            }
+            return objORespuesta;
+        }
+
         [HttpPut]
         public async Task<ActionResult<DTO_Respuesta>> Fun_Editar_DocumentoVenta([FromBody] DTO_DocumentoVentaGrabar objCreacionDTO)
         {
@@ -73,7 +85,38 @@ namespace WebApiSistema.Controllers
             return await objOperacionLN.Fun_Anular_DocumentoVenta(CuentaCorriente);
         }
 
+     
 
+
+        [HttpGet("VistaPdfDocumentoVenta")]
+        public async Task<ActionResult<DocumentoVentaPdfVista>> Fun_GenerarDocumentoVentaPDF(int CodDocVenta)
+        {
+            var objOperacionLN = new LN_DocumentoVenta(objConfiguration);
+            var objORespuesta = await objOperacionLN.Fun_GenerarDocumentoVentaPDF(CodDocVenta);
+            if (objORespuesta == null)
+            {
+                return NotFound();
+            }
+            return objORespuesta;
+        }
+
+        [HttpGet("TraerObjetoDocVenta")]
+        public async Task<ActionResult<DocumentoVentaCotizacion>> Fun_TraerObjetoDocVenta([FromQuery] DocumentoVentaCotizacionParam objParam)
+        {
+            var objOperacionLN = new LN_DocumentoVenta(objConfiguration);
+            var objORespuesta = await objOperacionLN.Fun_TraerObjetoDocVenta(objParam);
+            if (objORespuesta == null)
+            {
+                return NotFound();
+            }
+            return objORespuesta;
+        }
+
+
+
+
+
+        //
 
     }
 

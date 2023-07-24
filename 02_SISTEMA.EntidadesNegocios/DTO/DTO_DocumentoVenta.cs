@@ -51,6 +51,9 @@ namespace _02_SISTEMA.EntidadesNegocios.DTO
         public int CodDocVenta { get; set; }
         public int CodUsuario { get; set; }
         public int CodAlmacen { get; set; }
+        public int CodTipoDoc { get; set; }
+
+        
     }
 
     public class DTO_DocumentoVentaGrabar
@@ -58,9 +61,11 @@ namespace _02_SISTEMA.EntidadesNegocios.DTO
         
         public int CodDocVenta { get; set; }
         public int CodCliente { get; set; }
+        public int CodCotizacion { get; set; }
         public int CodMoneda { get; set; }
         public int CodTipoDoc { get; set; }
         public string SerieDoc { get; set; }
+        public string NumeroCotizacion { get; set; }
         public string NumeroDoc { get; set; }
         public decimal SubTotal { get; set; }
         public decimal Igv { get; set; }
@@ -147,6 +152,70 @@ namespace _02_SISTEMA.EntidadesNegocios.DTO
         public string IndicadorCobranza { get; set; }
 
     }
+
+
+    public class DocumentoVentaPdfVista
+    {
+        public string Cliente { get; set; }
+        public string Empresa { get; set; }
+        public string Slogan { get; set; }
+        public string Pagina { get; set; }
+        public string Direccion { get; set; }
+        public string Ruc { get; set; }
+        public string Documento { get; set; }
+        public string NroDocumento { get; set; }
+        public string TipoDocumento { get; set; }
+        public string ClienteRuc { get; set; }
+        public string Moneda { get; set; }
+        public string FormaPago { get; set; }
+        public string Emision { get; set; }
+        public string DocVentaDets { get; set; }
+        public decimal Igv { get; set; }
+        public decimal SubTotal { get; set; }
+        public decimal Total { get; set; }
+
+    }
+
+
+    public class DocumentoVentaCotizacion
+    {
+        public string Cliente { get; set; }
+        public string Direccion { get; set; }
+        public int CodDocVenta { get; set; }
+        public int CodCliente { get; set; }
+        public int CodCotizacion { get; set; }
+        public int CodEmpresa { get; set; }
+        public int CodVendedor { get; set; }
+        public int CodAlmacen { get; set; }
+        public string SerieDoc { get; set; }
+        public string Serie { get; set; }
+        public string NumeroDoc { get; set; }
+        public string Emision { get; set; }
+        public string RazonSocial { get; set; }
+        public string FormaPago { get; set; }
+        public int CodFormaPago { get; set; }
+        public string NroOperacion { get; set; }
+        public string TipoDocumento { get; set; }
+        public int CodMoneda { get; set; }
+        public string Estado { get; set; }
+        public string FechaVencimiento { get; set; }
+        public decimal Igv { get; set; }
+        public decimal SubTotal { get; set; }
+        public decimal Total { get; set; }
+        public int FlagConIgv { get; set; }
+        public string DocVentaDets { get; set; }
+
+    }
+
+
+    public class DocumentoVentaCotizacionParam
+    {
+        public int NumeroCotizacion { get; set; }
+        public int CodTipoDoc { get; set; }
+
+
+    }
+
 
 
 }

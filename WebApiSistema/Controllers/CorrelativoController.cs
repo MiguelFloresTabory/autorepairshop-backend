@@ -32,11 +32,6 @@ namespace WebApiSistema.Controllers
 
             var objOperacionLN = new LN_Correlativo(objConfiguration);
             var objListaEntidadEN = await objOperacionLN.Fun_Traer_NumeroDocumentoxSerie(ObjFiltro);
-            if (objListaEntidadEN == null)
-            {
-                return NotFound();
-            }
-
             return objListaEntidadEN;
         }
 
