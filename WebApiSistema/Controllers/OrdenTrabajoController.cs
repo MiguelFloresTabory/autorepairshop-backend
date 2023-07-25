@@ -50,6 +50,31 @@ namespace WebApiSistema.Controllers
             return objORespuesta;
         }
 
+        [HttpGet("ListarOrdenTrabajoControl")]
+        public async Task<ActionResult<List<DTO_OrdenTrabajoDet>>> Fun_ListarOrdenTrabajoProductosControl([FromQuery] DTO_OrdenTrabajoDetParam objCreacionDTO)
+        {
+            var objOperacionLN = new LN_OrdenTrabajo(objConfiguration);
+            var objORespuesta = await objOperacionLN.Fun_ListarOrdenTrabajoProductosControl(objCreacionDTO);
+            if (objORespuesta == null)
+            {
+                return new List<DTO_OrdenTrabajoDet>();
+            }
+            return objORespuesta;
+        }
+
+        [HttpPost("ActualizarEstadoOT")]
+        public async Task<ActionResult<DTO_Respuesta>> Fun_Agregar_OrdenTrabajoDet([FromBody] DTO_OrdenTrabajoDetsParam objCreacionDTO)
+        {
+            var objOperacionLN = new LN_OrdenTrabajo(objConfiguration);
+            var objORespuesta = await objOperacionLN.Fun_Agregar_OrdenTrabajoDet(objCreacionDTO);
+            if (objORespuesta == null)
+            {
+                return NotFound();
+            }
+            return objORespuesta;
+        }
+
+
 
 
 

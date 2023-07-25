@@ -30,6 +30,18 @@ namespace _04_SISTEMA.LogicaNegocios
             var objCargoAD = new OrdenTrabajoAD(objConfiguracion);
             return await objCargoAD.Fun_Listar_OrdenTrabajo(objParametroDTO);
         }
+        //
+        public async Task<List<DTO_OrdenTrabajoDet>> Fun_ListarOrdenTrabajoProductosControl(DTO_OrdenTrabajoDetParam objParametroDTO)
+        {
+            var objCargoAD = new OrdenTrabajoAD(objConfiguracion);
+            return await objCargoAD.Fun_ListarOrdenTrabajoProductosControl(objParametroDTO);
+        }
+        public async Task<DTO_Respuesta> Fun_Agregar_OrdenTrabajoDet(DTO_OrdenTrabajoDetsParam objParametroDTO)
+        {
+            var objCargoAD = new OrdenTrabajoAD(objConfiguracion);
+            return await objCargoAD.Fun_Agregar_OrdenTrabajoDet(objParametroDTO);
+        }
+
 
 
 

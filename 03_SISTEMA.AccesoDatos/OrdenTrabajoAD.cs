@@ -20,7 +20,7 @@ namespace _03_SISTEMA.AccesoDatos
             this.objConfiguracion = objConfiguracion;
         }
 
-
+        //
         public async Task<DTO_Respuesta> Fun_Agregar_OrdenTrabajo(DTO_OrdenTrabajoGrabar objDTO)
         {
             SGBD objSGBD = null;
@@ -76,12 +76,35 @@ namespace _03_SISTEMA.AccesoDatos
             return await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Tabla<DTO_OrdenTrabajoListar>("pa_Listar_OrdenTrabajo", objDiccionarioParametroSP);
         }
 
+        public async Task<List<DTO_OrdenTrabajoDet>> Fun_ListarOrdenTrabajoProductosControl(DTO_OrdenTrabajoDetParam objDTO)
+        {
+            SGBD objSGBD = null;
+            Dictionary<string, object> objDiccionarioParametroSP;
 
+            objSGBD = new SGBD(objConfiguracion);
 
+            objDiccionarioParametroSP = new Dictionary<string, object>();
+            objDiccionarioParametroSP.Add("Descripcion", objDTO.Descripcion);
+            objDiccionarioParametroSP.Add("CodOrdenTrabajo", objDTO.CodOrdenTrabajo);
+            objDiccionarioParametroSP.Add("CodTipoProducto", objDTO.CodTipoProducto);
+            return await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Tabla<DTO_OrdenTrabajoDet>("pa_ListarOrdenTrabajoProductosControl", objDiccionarioParametroSP);
+        }
 
+        public async Task<DTO_Respuesta> Fun_Agregar_OrdenTrabajoDet(DTO_OrdenTrabajoDetsParam objDTO)
+        {
+            SGBD objSGBD = null;
+            Dictionary<string, object> objDiccionarioParametroSP;
 
+            objSGBD = new SGBD(objConfiguracion);
 
+            objDiccionarioParametroSP = new Dictionary<string, object>();
+            objDiccionarioParametroSP.Add("CodOrdenTrabajo", objDTO.CodOrdenTrabajo);
+            objDiccionarioParametroSP.Add("CodTipoProducto", objDTO.CodTipoProducto);
+            objDiccionarioParametroSP.Add("OrdenTrabajoJson", objDTO.OrdenTrabajoJson);
 
+            return await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Fila<DTO_Respuesta>("pa_Agregar_OrdenTrabajoDet", objDiccionarioParametroSP);
+        }
+       
 
 
         public async Task<DTO_Respuesta> Fun_Agregar_DocumentoVentaFactura(DTO_DocumentoVentaGrabar objDTO)
