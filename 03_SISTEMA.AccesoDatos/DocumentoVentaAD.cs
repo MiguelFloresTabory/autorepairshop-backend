@@ -58,6 +58,7 @@ namespace _03_SISTEMA.AccesoDatos
             objDiccionarioParametroSP = new Dictionary<string, object>();
             objDiccionarioParametroSP.Add("CodCliente", objDTO.CodCliente);
             objDiccionarioParametroSP.Add("CodCotizacion", objDTO.CodCotizacion);
+            objDiccionarioParametroSP.Add("CodOrdenTrabajo", objDTO.CodOrdenTrabajo);
             objDiccionarioParametroSP.Add("CodMoneda", objDTO.CodMoneda);
             objDiccionarioParametroSP.Add("CodTipoDoc", objDTO.CodTipoDoc);
             objDiccionarioParametroSP.Add("SerieDoc", objDTO.SerieDoc);
@@ -171,8 +172,19 @@ namespace _03_SISTEMA.AccesoDatos
         }
 
 
+        public async Task<DTO_DocumentoVentaGraficosJsonCadena>  Fun_DocumentoVenta_TraerGraficosDatos()
+        {
+            SGBD objSGBD = null;
+            Dictionary<string, object> objDiccionarioParametroSP;
 
+            objSGBD = new SGBD(objConfiguracion);
 
+            objDiccionarioParametroSP = new Dictionary<string, object>();
+
+            return await objSGBD.Fun_EjecutarQuery_SP_Retorna_Una_Fila<DTO_DocumentoVentaGraficosJsonCadena>("pa_DocumentoVenta_TraerGraficosDatos", objDiccionarioParametroSP);
+        }
+
+        
 
 
     }

@@ -62,6 +62,14 @@ namespace _04_SISTEMA.LogicaNegocios
             return await objCargoAD.Fun_TraerObjetoDocVenta(objParam);
         }
 
+        public async Task<DTO_DocumentoVentaGraficosJsonCadena> Fun_DocumentoVenta_TraerGraficosDatos()
+        {
+            var objCargoAD = new DocumentoVentaAD(objConfiguracion);
+            return await objCargoAD.Fun_DocumentoVenta_TraerGraficosDatos();
+        }
+
+      
+
 
         //
 

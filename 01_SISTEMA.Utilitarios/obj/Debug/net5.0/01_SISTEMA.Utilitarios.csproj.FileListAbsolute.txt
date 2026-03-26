@@ -16,6 +16,7 @@ C:\Users\Miguel\Desktop\RTM\REPOSITORIO\20230623\WebApiSistema\01_SISTEMA.Utilit
 C:\Users\Miguel\Desktop\RTM\REPOSITORIO\20230623\WebApiSistema\01_SISTEMA.Utilitarios\bin\Debug\net5.0\01_SISTEMA.Utilitarios.dll
 C:\Users\Miguel\Desktop\RTM\REPOSITORIO\20230623\WebApiSistema\01_SISTEMA.Utilitarios\bin\Debug\net5.0\ref\01_SISTEMA.Utilitarios.dll
 C:\Users\Miguel\Desktop\RTM\REPOSITORIO\20230623\WebApiSistema\01_SISTEMA.Utilitarios\bin\Debug\net5.0\01_SISTEMA.Utilitarios.pdb
+C:\Users\Miguel\Desktop\RTM\REPOSITORIO\20230623\WebApiSistema\01_SISTEMA.Utilitarios\obj\Debug\net5.0\01_SISTEMA.Utilitarios.csproj.AssemblyReference.cache
 C:\Users\Miguel\Desktop\RTM\REPOSITORIO\20230623\WebApiSistema\01_SISTEMA.Utilitarios\obj\Debug\net5.0\01_SISTEMA.Utilitarios.GeneratedMSBuildEditorConfig.editorconfig
 C:\Users\Miguel\Desktop\RTM\REPOSITORIO\20230623\WebApiSistema\01_SISTEMA.Utilitarios\obj\Debug\net5.0\01_SISTEMA.Utilitarios.AssemblyInfoInputs.cache
 C:\Users\Miguel\Desktop\RTM\REPOSITORIO\20230623\WebApiSistema\01_SISTEMA.Utilitarios\obj\Debug\net5.0\01_SISTEMA.Utilitarios.AssemblyInfo.cs

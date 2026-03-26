@@ -37,6 +37,7 @@ namespace _02_SISTEMA.EntidadesNegocios.Entidades
 
     public class DTO_OrdenTrabajoGrabar
     {
+        public int CodOrdenTrabajo { get; set; }
         public int CodAlmacen { get; set; }
         public int CodVehiculo { get; set; }
         public int CodEmpresa { get; set; }
@@ -88,6 +89,8 @@ namespace _02_SISTEMA.EntidadesNegocios.Entidades
         public int CodCliente { get; set; }
         public int CodVehiculo { get; set; }
         public int CodMoneda { get; set; }
+        public int CodEstado { get; set; }
+        public int FlagInicio { get; set; }
         public int CodFormaPago { get; set; }
         public string NumeroDoc { get; set; }
 
@@ -132,9 +135,92 @@ namespace _02_SISTEMA.EntidadesNegocios.Entidades
     }
 
 
+    public class DTO_OrdenTrabajoParamEliminar
+    {
+        public int CodOrdenTrabajo { get; set; }
+        public int CodUsuario { get; set; }
+        public int CodAlmacen { get; set; }
+        public int CodTipoDoc { get; set; }
+
+
+    }
+    public class DTO_OrdenTrabajoPdfVista
+    {
+        public string Cliente { get; set; }
+        public string Empresa { get; set; }
+        public string Slogan { get; set; }
+        public string Pagina { get; set; }
+        public string Direccion { get; set; }
+        public string Ruc { get; set; }
+        public string Documento { get; set; }
+        public string NroDocumento { get; set; }
+        public string TipoDocumento { get; set; }
+        public string ClienteRuc { get; set; }
+        public string Moneda { get; set; }
+        public string FormaPago { get; set; }
+        public string Emision { get; set; }
+        public string Mecanicos { get; set; }
+        public string Placa { get; set; }
+        public string OrdenTrabajosDets { get; set; }
+        public decimal Igv { get; set; }
+        public decimal SubTotal { get; set; }
+        public decimal Total { get; set; }
+
+    }
 
 
 
+
+    public class DTO_OrdenTrabajoParam
+    {
+        public int NumeroOrdenTrabajo { get; set; }
+        //public int CodTipoDoc { get; set; }
+
+
+    }
+    public class DTO_OrdenTrabajoCerrarParam
+    {
+        public int CodOrdenTrabajo { get; set; }
+        public int CodEstadoOT { get; set; }
+        
+        //public int CodTipoDoc { get; set; }
+
+
+    }
+    
+
+
+    public class DTO_TraerOrdenTrabajo
+    {
+        public string Cliente { get; set; }
+        public string Direccion { get; set; }
+        public int CodOrdenTrabajo { get; set; }
+        public int CodCliente { get; set; }
+        public int CodCotizacion { get; set; }
+        public int CodEmpresa { get; set; }
+        public int CodVendedor { get; set; }
+        public int CodAlmacen { get; set; }
+        public string SerieDoc { get; set; }
+        public string Serie { get; set; }
+        public string NumeroDoc { get; set; }
+        public string Emision { get; set; }
+        public string RazonSocial { get; set; }
+        public string FormaPago { get; set; }
+        public int CodFormaPago { get; set; }
+        public string NroOperacion { get; set; }
+        public string TipoDocumento { get; set; }
+        public int CodMoneda { get; set; }
+        public string Estado { get; set; }
+        public string FechaVencimiento { get; set; }
+        public decimal Igv { get; set; }
+        public decimal SubTotal { get; set; }
+        public decimal Total { get; set; }
+        public int FlagConIgv { get; set; }
+        public string OrdenTrabajoDets { get; set; }
+        public int CodVehiculo { get; set; }
+        public string Vehiculo { get; set; }
+
+    }
 
 
 }

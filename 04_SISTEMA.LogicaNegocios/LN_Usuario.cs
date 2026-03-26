@@ -28,9 +28,33 @@ namespace _04_SISTEMA.LogicaNegocios
 
             return objListaDistrito;
         }
+        public async Task<DTO_Respuesta> Fun_GrabarUsuario(DTO_Usuario objParametros)
+        {
+            //traemos del acceso a datos
+            var objDistritoAD = new UsuarioAD(objConfiguracion);
+            var objListaDistrito = await objDistritoAD.Fun_GrabarUsuario(objParametros);
 
-      
+            return objListaDistrito;
+        }
 
+        public async Task<List<DTO_Usuario>> Fun_Listar_Usuarios(DTO_UsuarioParams objParametros)
+        {
+            //traemos del acceso a datos
+            var objDistritoAD = new UsuarioAD(objConfiguracion);
+            var objListaDistrito = await objDistritoAD.Fun_Listar_Usuarios(objParametros);
+
+            return objListaDistrito;
+        }
+        public async Task<DTO_Respuesta> Fun_EditarUsuarios(DTO_Usuario objParametros)
+        {
+            //traemos del acceso a datos
+            var objDistritoAD = new UsuarioAD(objConfiguracion);
+            var objListaDistrito = await objDistritoAD.Fun_EditarUsuarios(objParametros);
+
+            return objListaDistrito;
+        }
+
+        
 
     }
 }

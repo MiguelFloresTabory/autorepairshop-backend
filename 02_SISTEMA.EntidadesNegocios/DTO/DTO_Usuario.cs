@@ -35,4 +35,35 @@ namespace _02_SISTEMA.EntidadesNegocios.DTO
 
     }
 
+
+    public class DTO_Usuario
+    {
+        public string Dni { get; set; }
+        public int CodUsuario { get; set; }
+        
+        public string NombreCompleto { get; set; }
+
+        public string NombreUsuario { get; set; }
+        
+        public string Correo { get; set; }
+        public string Descripcion { get; set; }
+        public string Clave { get; set; }
+
+        public string Estado { get; set; }
+
+        public int CodCargo { get; set; }
+        public int CodEstado { get; set; }
+
+    }
+
+    public class DTO_UsuarioParams
+    {
+        public string Descripcion { get; set; }
+        public int CodEstado { get; set; }
+        
+
+    }
+
+    
+
 }

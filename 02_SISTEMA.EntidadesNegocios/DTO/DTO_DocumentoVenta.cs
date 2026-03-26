@@ -59,6 +59,8 @@ namespace _02_SISTEMA.EntidadesNegocios.DTO
     public class DTO_DocumentoVentaGrabar
     {
         public int CodVehiculo { get; set; }
+
+        public int CodOrdenTrabajo { get; set; }
         public int CodDocVenta { get; set; }
         public int CodCliente { get; set; }
         public int CodCotizacion { get; set; }
@@ -82,6 +84,8 @@ namespace _02_SISTEMA.EntidadesNegocios.DTO
     {
 
         public int CodDocVenta { get; set; }
+
+        public int CodTipoDoc { get; set; }
         public int CodCliente { get; set; }
         public int CodMoneda { get; set; }
         public int CodFormaPago { get; set; }
@@ -219,6 +223,19 @@ namespace _02_SISTEMA.EntidadesNegocios.DTO
         public int NumeroCotizacion { get; set; }
         public int CodTipoDoc { get; set; }
 
+
+    }
+
+
+    public class DTO_DocumentoVentaGraficosJsonCadena
+    {
+        public string GraficoCobranzasxAnio { get; set; }
+        public string GraficoTopClientes { get; set; }
+        public string GraficoTopCantidadProductos { get; set; }
+
+        public string GraficoTopClientexNroRepuestos { get; set; }
+        public string GraficoContadovsCredito { get; set; }
+        
 
     }
 

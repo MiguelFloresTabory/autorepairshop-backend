@@ -49,7 +49,7 @@ namespace WebApiSistema.Controllers
             }
             return objORespuesta;
         }
-
+        //
         [HttpPut]
         public async Task<ActionResult<DTO_Respuesta>> Fun_Editar_DocumentoVenta([FromBody] DTO_DocumentoVentaGrabar objCreacionDTO)
         {
@@ -109,6 +109,18 @@ namespace WebApiSistema.Controllers
         }
 
 
+
+        [HttpGet("TraerGraficosDatos")]
+        public async Task<ActionResult<DTO_DocumentoVentaGraficosJsonCadena>> Fun_DocumentoVenta_TraerGraficosDatos()
+        {
+            var objOperacionLN = new LN_DocumentoVenta(objConfiguration);
+            var objORespuesta = await objOperacionLN.Fun_DocumentoVenta_TraerGraficosDatos();
+            if (objORespuesta == null)
+            {
+                return new DTO_DocumentoVentaGraficosJsonCadena();
+            }
+            return objORespuesta;
+        }
 
 
 

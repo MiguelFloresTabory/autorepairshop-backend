@@ -16,6 +16,7 @@ C:\Users\Miguel\Desktop\RTM\REPOSITORIO\20230623\WebApiSistema\02_SISTEMA.Entida
 C:\Users\Miguel\Desktop\RTM\REPOSITORIO\20230623\WebApiSistema\02_SISTEMA.EntidadesNegocios\bin\Debug\net5.0\02_SISTEMA.EntidadesNegocios.dll
 C:\Users\Miguel\Desktop\RTM\REPOSITORIO\20230623\WebApiSistema\02_SISTEMA.EntidadesNegocios\bin\Debug\net5.0\ref\02_SISTEMA.EntidadesNegocios.dll
 C:\Users\Miguel\Desktop\RTM\REPOSITORIO\20230623\WebApiSistema\02_SISTEMA.EntidadesNegocios\bin\Debug\net5.0\02_SISTEMA.EntidadesNegocios.pdb
+C:\Users\Miguel\Desktop\RTM\REPOSITORIO\20230623\WebApiSistema\02_SISTEMA.EntidadesNegocios\obj\Debug\net5.0\02_SISTEMA.EntidadesNegocios.csproj.AssemblyReference.cache
 C:\Users\Miguel\Desktop\RTM\REPOSITORIO\20230623\WebApiSistema\02_SISTEMA.EntidadesNegocios\obj\Debug\net5.0\02_SISTEMA.EntidadesNegocios.GeneratedMSBuildEditorConfig.editorconfig
 C:\Users\Miguel\Desktop\RTM\REPOSITORIO\20230623\WebApiSistema\02_SISTEMA.EntidadesNegocios\obj\Debug\net5.0\02_SISTEMA.EntidadesNegocios.AssemblyInfoInputs.cache
 C:\Users\Miguel\Desktop\RTM\REPOSITORIO\20230623\WebApiSistema\02_SISTEMA.EntidadesNegocios\obj\Debug\net5.0\02_SISTEMA.EntidadesNegocios.AssemblyInfo.cs
@@ -24,4 +25,3 @@ C:\Users\Miguel\Desktop\RTM\REPOSITORIO\20230623\WebApiSistema\02_SISTEMA.Entida
 C:\Users\Miguel\Desktop\RTM\REPOSITORIO\20230623\WebApiSistema\02_SISTEMA.EntidadesNegocios\obj\Debug\net5.0\ref\02_SISTEMA.EntidadesNegocios.dll
 C:\Users\Miguel\Desktop\RTM\REPOSITORIO\20230623\WebApiSistema\02_SISTEMA.EntidadesNegocios\obj\Debug\net5.0\02_SISTEMA.EntidadesNegocios.pdb
 C:\Users\Miguel\Desktop\RTM\REPOSITORIO\20230623\WebApiSistema\02_SISTEMA.EntidadesNegocios\obj\Debug\net5.0\02_SISTEMA.EntidadesNegocios.genruntimeconfig.cache
-C:\Users\Miguel\Desktop\RTM\REPOSITORIO\20230623\WebApiSistema\02_SISTEMA.EntidadesNegocios\obj\Debug\net5.0\02_SISTEMA.EntidadesNegocios.csproj.AssemblyReference.cache

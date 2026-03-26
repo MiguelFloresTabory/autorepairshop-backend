@@ -83,5 +83,47 @@ namespace WebApiSistema.Controllers
 
     }
 
+
+
+        [HttpPost("grabarUsuario")]
+        public async Task<ActionResult<DTO_Respuesta>> Fun_GrabarUsuarios([FromBody] DTO_Usuario objParametros)
+        {
+
+            var objOperacionLN = new LN_Usuario(objConfiguration);
+            var objEntidadEN = await objOperacionLN.Fun_GrabarUsuario(objParametros);
+            if (objEntidadEN == null)
+            {
+                return new DTO_Respuesta();
+            }
+            return objEntidadEN;
+
+        }
+        [HttpGet]
+        public async Task<ActionResult<List<DTO_Usuario>>> Fun_Listar_Usuarios([FromQuery] DTO_UsuarioParams objCreacionDTO)
+        {
+            var objOperacionLN = new LN_Usuario(objConfiguration);
+            var objORespuesta = await objOperacionLN.Fun_Listar_Usuarios(objCreacionDTO);
+            
+            return objORespuesta;
+        }
+
+        [HttpPut]
+        public async Task<ActionResult<DTO_Respuesta>> Fun_EditarUsuarios([FromBody] DTO_Usuario objParametros)
+        {
+
+            var objOperacionLN = new LN_Usuario(objConfiguration);
+            var objEntidadEN = await objOperacionLN.Fun_EditarUsuarios(objParametros);
+            if (objEntidadEN == null)
+            {
+                return new DTO_Respuesta();
+            }
+            return objEntidadEN;
+
+        }
+
+
+
+
+
     }
 }

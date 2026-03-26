@@ -42,43 +42,43 @@ namespace _04_SISTEMA.LogicaNegocios
             return await objCargoAD.Fun_Agregar_OrdenTrabajoDet(objParametroDTO);
         }
 
-
-
-
-
-        // 
-        public async Task<DTO_Respuesta> Fun_Agregar_DocumentoVentaFactura(DTO_DocumentoVentaGrabar objParametroDTO)
+        public async Task<DTO_Respuesta> Fun_Editar_OrdenTrabajo(DTO_OrdenTrabajoGrabar objParametroDTO)
         {
-            var objCargoAD = new DocumentoVentaAD(objConfiguracion);
-            return await objCargoAD.Fun_Agregar_DocumentoVentaFactura(objParametroDTO);
+            var objCargoAD = new OrdenTrabajoAD(objConfiguracion);
+            return await objCargoAD.Fun_Editar_OrdenTrabajo(objParametroDTO);
         }
 
-        
-
-        public async Task<DTO_Respuesta> Fun_Editar_DocumentoVenta(DTO_DocumentoVentaGrabar objParametroDTO)
+        public async Task<DTO_Respuesta> Fun_Anular_OrdenTrabajo(DTO_OrdenTrabajoParamEliminar objParametroDTO)
         {
-            var objCargoAD = new DocumentoVentaAD(objConfiguracion);
-            return await objCargoAD.Fun_Editar_DocumentoVenta(objParametroDTO);
-        }
-      
-
-
-        public async Task<DTO_Respuesta> Fun_Anular_DocumentoVenta(DTO_DocumentoVentaParamEliminar objParametroDTO)
-        {
-            var objCargoAD = new DocumentoVentaAD(objConfiguracion);
-            return await objCargoAD.Fun_Anular_DocumentoVenta(objParametroDTO);
+            var objCargoAD = new OrdenTrabajoAD(objConfiguracion);
+            return await objCargoAD.Fun_Anular_OrdenTrabajo(objParametroDTO);
         }
 
-      
-        public async Task<DocumentoVentaPdfVista> Fun_GenerarDocumentoVentaPDF(int CodDocVenta)
+        public async Task<DTO_Respuesta> Fun_CerrarOrdenTrabajo(DTO_OrdenTrabajoCerrarParam objto)
         {
-            var objCargoAD = new DocumentoVentaAD(objConfiguracion);
-            return await objCargoAD.Fun_GenerarDocumentoVentaPDF(CodDocVenta);
+            var objCargoAD = new OrdenTrabajoAD(objConfiguracion);
+            return await objCargoAD.Fun_CerrarOrdenTrabajo(objto);
         }
-        public async Task<DocumentoVentaCotizacion> Fun_TraerObjetoDocVenta( DocumentoVentaCotizacionParam objParam)
+
+
+        public async Task<DTO_OrdenTrabajoPdfVista> Fun_GenerarOrdenTrabajoPDF(int CodOrdenTrabajo)
         {
-            var objCargoAD = new DocumentoVentaAD(objConfiguracion);
-            return await objCargoAD.Fun_TraerObjetoDocVenta(objParam);
+            var objCargoAD = new OrdenTrabajoAD(objConfiguracion);
+            return await objCargoAD.Fun_GenerarOrdenTrabajoPDF(CodOrdenTrabajo);
+        }
+
+
+
+
+
+
+
+
+
+        public async Task<DTO_TraerOrdenTrabajo> Fun_TraerOrdenTrabajo(DTO_OrdenTrabajoParam objParam)
+        {
+            var objCargoAD = new OrdenTrabajoAD(objConfiguracion);
+            return await objCargoAD.Fun_TraerOrdenTrabajo(objParam);
         }
 
 

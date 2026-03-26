@@ -79,23 +79,12 @@ namespace WebApiSistema.Controllers
 
 
 
-        [HttpPost("GrabarFactura")]
-        public async Task<ActionResult<DTO_Respuesta>> Fun_Agregar_DocumentoVentaFactura([FromBody] DTO_DocumentoVentaGrabar objCreacionDTO)
-        {
-            var objOperacionLN = new LN_DocumentoVenta(objConfiguration);
-            var objORespuesta = await objOperacionLN.Fun_Agregar_DocumentoVentaFactura(objCreacionDTO);
-            if (objORespuesta == null)
-            {
-                return NotFound();
-            }
-            return objORespuesta;
-        }
-
+  
         [HttpPut]
-        public async Task<ActionResult<DTO_Respuesta>> Fun_Editar_DocumentoVenta([FromBody] DTO_DocumentoVentaGrabar objCreacionDTO)
+        public async Task<ActionResult<DTO_Respuesta>> Fun_Editar_OrdenTrabajo([FromBody] DTO_OrdenTrabajoGrabar objCreacionDTO)
         {
-            var objOperacionLN = new LN_DocumentoVenta(objConfiguration);
-            var objORespuesta = await objOperacionLN.Fun_Editar_DocumentoVenta(objCreacionDTO);
+            var objOperacionLN = new LN_OrdenTrabajo(objConfiguration);
+            var objORespuesta = await objOperacionLN.Fun_Editar_OrdenTrabajo(objCreacionDTO);
             if (objORespuesta == null)
             {
                 return NotFound();
@@ -109,44 +98,47 @@ namespace WebApiSistema.Controllers
      
 
         [HttpDelete]
-        public async Task<ActionResult<DTO_Respuesta>> Fun_Anular_DocumentoVenta([FromBody] DTO_DocumentoVentaParamEliminar CuentaCorriente)
+        public async Task<ActionResult<DTO_Respuesta>> Fun_Anular_OrdenTrabajo([FromBody] DTO_OrdenTrabajoParamEliminar ObjDatos)
         {
-            var objOperacionLN = new LN_DocumentoVenta(objConfiguration);
-            return await objOperacionLN.Fun_Anular_DocumentoVenta(CuentaCorriente);
+            var objOperacionLN = new LN_OrdenTrabajo(objConfiguration);
+            return await objOperacionLN.Fun_Anular_OrdenTrabajo(ObjDatos);
         }
 
      
 
 
-        [HttpGet("VistaPdfDocumentoVenta")]
-        public async Task<ActionResult<DocumentoVentaPdfVista>> Fun_GenerarDocumentoVentaPDF(int CodDocVenta)
+        [HttpGet("VistaPdfOrdenTrabajo")]
+        public async Task<ActionResult<DTO_OrdenTrabajoPdfVista>> Fun_GenerarOrdenTrabajoPDF(int CodOrdenTrabajo)
         {
-            var objOperacionLN = new LN_DocumentoVenta(objConfiguration);
-            var objORespuesta = await objOperacionLN.Fun_GenerarDocumentoVentaPDF(CodDocVenta);
+            var objOperacionLN = new LN_OrdenTrabajo(objConfiguration);
+            var objORespuesta = await objOperacionLN.Fun_GenerarOrdenTrabajoPDF(CodOrdenTrabajo);
+            if (objORespuesta == null)
+            {
+                new DTO_OrdenTrabajoPdfVista();
+            }
+            return objORespuesta;
+        }
+
+
+        [HttpGet("TraerObjetoOrdenTrabajo")]
+        public async Task<ActionResult<DTO_TraerOrdenTrabajo>> Fun_TraerOrdenTrabajo([FromQuery] DTO_OrdenTrabajoParam objParam)
+        {
+            var objOperacionLN = new LN_OrdenTrabajo(objConfiguration);
+            var objORespuesta = await objOperacionLN.Fun_TraerOrdenTrabajo(objParam);
+            return objORespuesta;
+        }
+
+        [HttpPost("CerrarOrdenTrabajo")]
+        public async Task<ActionResult<DTO_Respuesta>> Fun_CerrarOrdenTrabajo([FromBody] DTO_OrdenTrabajoCerrarParam objCreacionDTO)
+        {
+            var objOperacionLN = new LN_OrdenTrabajo(objConfiguration);
+            var objORespuesta = await objOperacionLN.Fun_CerrarOrdenTrabajo(objCreacionDTO);
             if (objORespuesta == null)
             {
                 return NotFound();
             }
             return objORespuesta;
         }
-
-        [HttpGet("TraerObjetoDocVenta")]
-        public async Task<ActionResult<DocumentoVentaCotizacion>> Fun_TraerObjetoDocVenta([FromQuery] DocumentoVentaCotizacionParam objParam)
-        {
-            var objOperacionLN = new LN_DocumentoVenta(objConfiguration);
-            var objORespuesta = await objOperacionLN.Fun_TraerObjetoDocVenta(objParam);
-            if (objORespuesta == null)
-            {
-                return NotFound();
-            }
-            return objORespuesta;
-        }
-
-
-
-
-
-        //
 
     }
 
