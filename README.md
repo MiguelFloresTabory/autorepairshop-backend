@@ -17,6 +17,11 @@ La API está organizado en Capas
 En el archivo WebApiSistema/Script se encuentra el archivo con el script de la base de datos para crear la estructura en SQL Server.
 BD SQL Server: script en archivo WebApiSistema/scriptBD.sql
 
+## FrontEnd
+
+El proyecto frontend que consume esta API está realizado en React JS.
+[repositorio](https://github.com/MiguelFloresTabory/autorepairshop-frontend)
+
 ## 🎯 Propósito
 
 Lo comparto como material de apoyo para estudiantes o desarrolladores que estén comenzando con:
